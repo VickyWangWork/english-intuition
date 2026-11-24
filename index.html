@@ -219,12 +219,44 @@ details.grp .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}
 
 /* nav */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.02em;position:relative}
 nav.tabs a svg{width:22px;height:22px}
 nav.tabs a[aria-current="page"]{color:var(--accent)}
 nav.tabs a[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--accent);border-radius:0 0 2px 2px}
 nav.tabs .badge{position:absolute;top:8px;left:calc(50% + 8px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--stress);color:#fff;font-size:10.5px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+
+/* Speak tab */
+.acl{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.acl-t{font-size:17px;line-height:1.4;min-width:0;flex:1}
+.acl-b{display:flex;gap:6px;flex:none}
+.speak.on,.acc-big.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.acc-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.acc-h3{font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+table.acc-snd td{font-size:14px}
+.acc-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.acc-wd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.acc-wd.t{color:var(--accent)}
+.acc-wd i{width:22px;height:22px;border-radius:999px;border:2px solid var(--line);display:block}
+.acc-wd i.part{border-color:var(--accent);background:var(--accent-soft)}
+.acc-wd i.full{border-color:var(--accent);background:var(--accent)}
+.acc-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--line)}
+.acc-item:first-child{border-top:0}
+.acc-item.done .acc-what{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.acc-chk{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent-ink);margin-top:2px}
+.acc-chk[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.acc-chk svg{width:16px;height:16px}
+.acc-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.acc-what{font-size:15.5px;line-height:1.4}
+.acc-bar{position:sticky;bottom:calc(var(--nav-h) + 8px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:8px 0;display:flex;flex-direction:column;gap:8px}
+.acc-timer{display:flex;align-items:baseline;justify-content:center;gap:10px}
+.acc-timer b{font-family:var(--f-head);font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.acc-timer span{font-size:13.5px;color:var(--muted)}
+.acc-timer.end b{color:var(--good)}
+.acc-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.acc-big{width:84px;height:84px;border-radius:999px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;margin:6px auto 0}
+.acc-big svg{width:34px;height:34px}
+.acc-clock{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -241,6 +273,7 @@ nav.tabs .badge{position:absolute;top:8px;left:calc(50% + 8px);min-width:17px;he
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a href="#words" data-tab="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg>Words</a>
   <a href="#practise" data-tab="practise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg>Practise<span class="badge" id="dueBadge" hidden></span></a>
+  <a href="#speak" data-tab="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak<span class="badge" id="speakDot" hidden></span></a>
   <a href="#add" data-tab="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</a>
   <a href="#backup" data-tab="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>More</a>
 </div></nav>
@@ -912,6 +945,324 @@ Meaning matters more than dictionary wording: an accurate paraphrase in differen
   return S.sample.json(prompt,{cache:false});
 }
 
+/* ---------- Speak: accent practice (daily plan, warm-up, drills, recordings, notes) ---------- */
+const ACC_NOTES = [{"level": 1, "title": "English pronunciation practice", "paras": [], "bullets": [], "rows": []}, {"level": 1, "title": "Daily practice plan (about 25 minutes a day)", "paras": ["Realistic goal: small changes each day, clearly noticeable after 2–3 weeks, real-life habits shifting over 2–3 months."], "bullets": [], "rows": []}, {"level": 2, "title": "Every day", "paras": [], "bullets": [], "rows": [["When", "What", "Time"], ["Morning", "Part 1 warm-up, sections 1–8", "10–13 min"], ["Commute or lunch", "Shadow a BBC Radio 4 presenter or posh speaker: copy rhythm, linking and melody", "5 min"], ["Evening", "Today's focus drills from Part 3 (see the weekly rotation)", "5 min"], ["Evening", "Retell one thing from my day in 1 minute: headline first, then 2–3 points; record it", "2 min"], ["All day", "Use today's ONE focus in easy moments (coffee, small talk)", "—"]]}, {"level": 2, "title": "Weekly rotation (one focus a day)", "paras": [], "bullets": [], "rows": [["Day", "Focus"], ["Mon", "Final consonants t/d/k/g + linking"], ["Tue", "Vowel pairs: seat/sit, pool/pull, cart/cut"], ["Wed", "Moving vowels + lips (upper lip lift, rounding)"], ["Thu", "Word stress + rhythm (big beats, small beats)"], ["Fri", "Stumble words + airflow (st/str, s-words)"], ["Sat", "Posh passage: melody, stretched vowels, pauses"], ["Sun", "Rest, or listen back to the week's recordings and note one improvement"]]}, {"level": 2, "title": "Track progress", "paras": [], "bullets": ["Keep every daily 1-minute recording. Each Sunday compare it with the first week's.", "Write one line: what got better, what to focus on next week.", "Optional: an app like ELSA Speak gives a score to see changes in numbers."], "rows": []}, {"level": 1, "title": "Part 1 — Daily warm-up (do this first, every morning)", "paras": ["About 10 minutes after waking up, before the first call of the day. Opens the voice and wakes up the jaw, lips, tongue, face, breath and mindset."], "bullets": [], "rows": []}, {"level": 2, "title": "1. Mindset (30 seconds)", "paras": [], "bullets": ["Detail is part of the process, not \"too much\". Understanding the mechanism is how I learn best.", "Practice mode = detailed and slow. Speaking mode = let it all go, just be understood, breath relaxed.", "Be kind to myself: in one session I fixed my L, pool/fool, frightfully, K/G.", "Falling back to old habits in real life is normal at first; it fades as the new way becomes automatic, usually over weeks to a few months.", "Bridge practice to real life: pick ONE focus per day (e.g. final consonants) and use it only in low-stakes moments (barista, a colleague's small talk). Leave the rest to drills.", "Read aloud or shadow a podcast for a few minutes daily, then retell it in my own words (that's closest to real speech).", "Record one real call or voice note a week and check it against my one focus."], "rows": []}, {"level": 2, "title": "2. Calm down: the sinking stone (1 minute)", "paras": [], "bullets": ["Imagine a smooth, warm stone in my head.", "Breathe out slowly; it sinks through my throat and chest and settles in my belly.", "Shoulders drop, jaw loose, throat opens as it passes.", "Breath comes in low by itself. Speak from the stone, words riding on warm air."], "rows": []}, {"level": 2, "title": "3. Breath and airflow (2 minutes)", "paras": [], "bullets": ["Belly breathing: hand on stomach, belly and sides widen; a real belly breath feels soft, not pushed. Test: hands on lower ribs get pushed out. Lying down is easiest.", "Breathe out longer than in. Long steady \"sss\".", "Count 1–5 on one out-breath, quick quiet top-up, 6–10."], "rows": []}, {"level": 2, "title": "4. Free the jaw and finish the shapes (2 minutes)", "paras": [], "bullets": ["Fingers on the jaw joints in front of the ears; let the jaw hang: \"ah, ah, ah\".", "Slow, fully rounded \"oh\" / \"oo\" (lips round a straw, BOTH lips forward): go, no, show, who.", "Root cause I found: stiff jaw + unfinished rounding makes my lower lip overwork. Finish the shape instead of freezing the lip."], "rows": []}, {"level": 2, "title": "5. Lips and face (2 minutes)", "paras": [], "bullets": ["Massage below the mouth corners and above the upper lip.", "Lip trills \"brrr\", sliding up and down.", "Balloon cue: two small balloons under my eyes float up, lifting the top of my cheeks and my upper lip so it rests close to my upper teeth (贴紧上牙). Then \"see, car, tea\" with top teeth tips showing.", "Lower lip check: fingertip lightly on it while saying \"we, woo, show, sure\" and \"Oh, how lovely\". It rides on the jaw, never pushes down (no dents).", "Why: with lifted cheeks my face looks natural and my voice is brighter; without it only my mouth moves.", "Mirror test: \"Shall we have a cup of tea?\""], "rows": []}, {"level": 2, "title": "6. Front buzz / resonance (2 minutes)", "paras": [], "bullets": ["Yawn-sigh \"haaah\" to open the throat.", "Hum \"mmm\" until lips and nose buzz → \"mmm-ah, mmm-ee, mmm-oo\" → \"mmm-two\".", "\"Sing-ing-ing\" to feel the buzz behind the nose.", "Phrases on one breath: \"My mum makes marmalade.\" \"No one knows my name.\"", "Nasal words: many, money, morning, moon, name. \"Many men moan on Monday mornings.\"", "Count on one breath: 1–5, add a number each day.", "Buzz is strongest on nasal sounds (\"one\" has n); for others warm up with \"mmm-\"."], "rows": []}, {"level": 2, "title": "7. Tongue tip (1 minute)", "paras": [], "bullets": ["ta-ta-ta, da-da-da, la-la-la, na-na-na with just the TIP; ka-ga.", "\"The tip of the tongue, the teeth, the lips.\" Slow, then a little faster each day."], "rows": []}, {"level": 2, "title": "8. All the sounds (IPA), 3 minutes", "paras": ["Say each sound, then its example word, slowly. Nothing tense: the shape just forms."], "bullets": [], "rows": []}, {"level": 3, "title": "Single vowels", "paras": [], "bullets": [], "rows": [["IPA", "Example", "Mouth and tongue cue"], ["iː", "see, sheep", "Slight smile, tongue high at the front, long"], ["ɪ", "sit, ship", "Relaxed, no smile, quick"], ["e", "bed, get", "Jaw half open, very slight corner pull"], ["æ", "cat, bag", "Jaw drops, tongue low and flat, tiny corner pull"], ["ʌ", "cup, but", "Relaxed, jaw a little open, no spread"], ["ɑː", "car, father", "Jaw wide open, tongue low and back, long, no r"], ["ɒ", "hot, lot", "Jaw open, lips slightly rounded, short"], ["ɔː", "law, door, water", "Lips rounded forward, long, no r"], ["ʊ", "pull, book", "Loose, slightly rounded lips, short and lazy"], ["uː", "pool, food", "Tight round lips like Mandarin \"wū\", long"], ["ɜː", "bird, work", "Lips neutral, tongue mid, long, no r"], ["ə", "about, the", "Weakest sound, totally relaxed \"uh\""]]}, {"level": 3, "title": "Moving vowels (glide from the first sound to the second)", "paras": [], "bullets": [], "rows": [["IPA", "Example", "Glide"], ["eɪ", "day, make", "e → ɪ"], ["aɪ", "my, fright", "open ah → ee, jaw closes a little"], ["ɔɪ", "boy, coin", "rounded aw → ee, lips unround"], ["aʊ", "now, how", "ah → oo, lips round"], ["əʊ", "go, show", "relaxed uh → oo (British)"], ["ɪə", "near, here", "ɪ → ə, no r"], ["eə", "hair, care", "e → ə, no r"], ["ʊə", "tour, pure", "ʊ → ə (many say ɔː now)"]]}, {"level": 3, "title": "Consonants (voiceless / voiced pairs: same mouth, the second one buzzes)", "paras": [], "bullets": [], "rows": [["IPA", "Example", "Cue"], ["p / b", "pen / big", "Both lips close fully, then pop"], ["t / d", "tea / dog", "Tongue tip taps the ridge, quick and light"], ["k / g", "key / good", "Back of the tongue to the soft palate, tip down"], ["f / v", "fan / van", "Lower lip lightly touches the top teeth"], ["θ / ð", "think / this", "Tip lightly between the teeth"], ["s / z", "sun / zoo", "Tip near the ridge, narrow channel of air"], ["ʃ / ʒ", "she / vision", "Lips round forward, tongue slightly back"], ["tʃ / dʒ", "chair / job", "t + ʃ in one go, lips forward"], ["m / n / ŋ", "man / no / sing", "Buzz in the nose; ŋ = back of the tongue up"], ["l", "lovely / full", "Tip stays on the ridge; dark L at word end"], ["r", "red", "Tip lifts and curls slightly, touches nothing"], ["w / j / h", "we / yes / hat", "Round lips / tongue up like ee / just breath"]]}, {"level": 1, "title": "Part 2 — Cues before I speak", "paras": [], "bullets": ["**Drop the chin, relax everything.** Jaw opens; lips, cheeks, tongue relaxed; the mouth forms the shape, never tensed. (Jaw nearly closed only for ee, i, oo, u: see, sit, pool, pull.)", "**Smile with the cheeks.** Lift the top of the cheeks first, upper lip lightly up to the top teeth. Soft, never forced.", "**Airflow first.** Stuck on a word = probably no air. Breathe out a little, then speak on the moving breath.", "**Feel the front buzz** across my face, lips and front of the mouth. It takes strain off my vocal cords and carries my voice.", "**Unhurried, short phrases** (3–6 words), top up at commas. A quiet \"mm-hm\" resets the buzz when nervous."], "rows": []}, {"level": 2, "title": "Organise my thoughts before speaking (any language)", "paras": ["Why: the more anxious or eager I am to share or explain, the faster I rush, lose my train of thought and stutter."], "bullets": ["**Headline first:** what is the ONE thing I want them to know? Say it first.", "**Point → reason → example → point** as a simple path.", "**Group in threes:** \"Three things happened…\"", "**One idea per breath:** finish, breathe, then the next. A pause sounds confident.", "**Park the extras:** \"I'll come back to that.\"", "**Signpost:** \"First… then… the point is…\" Cue: speeding up = stop, breathe out, restate the headline."], "rows": []}, {"level": 1, "title": "Part 3 — Detailed practice", "paras": [], "bullets": [], "rows": []}, {"level": 2, "title": "Voice and breathing", "paras": [], "bullets": ["Speak with breath, not throat. Talk to the far wall; never squeeze.", "Starting a phrase: breathe in low, start the words as the air starts moving; don't hold the breath.", "Topping up: at commas and full stops, relax the belly, quick quiet breath, shoulders down. Top up early.", "\"Speak on a sigh\". Hard words (s, st, str): air first, sound rides on it.", "Relax the vocal cords: yawn-sigh, lip trills, gentle humming, loosen shoulders/jaw/neck. Sip water; avoid whispering and throat-clearing. Sessions 10–15 minutes; stop if tight.", "Keep the sound forward: tongue tip behind bottom front teeth on vowels; aim the sound at the back of the top front teeth; slight yawn space at the back, soft jaw; natural, slightly lower pitch.", "Speaking fast cuts the breath short and a small mouth opening traps the sound: open the jaw about a finger's width on vowels like \"ah\", slow down, breathe at each comma.", "When nervous: one slow breath out, longer than in, before talking."], "rows": []}, {"level": 2, "title": "Mouth, lips and jaw", "paras": [], "bullets": ["Jaw does the opening. Drop more for open vowels: ah (car, father, fast), aw (law, door, water), short o (hot, lot), a (cat, back), I/my/now/how.", "Spread lips only slightly and never forced: ee (see); a very slight spread for e (bed); a little for a (cat, back), mainly jaw. No spread for uh (cup, but, stutter).", "Rounded lips (both lips): oo, or, w, sh (should, sure, water). Like softly blowing out a candle.", "Upper lip: mine barely moves (habit). It matters for rounding, p/b/m closure and letting open vowels out. Gentle smile lifts it.", "Lower lip: mostly relaxed, rides on the jaw. Works only for f/v, p/b/m and rounding. Goal: relaxed lower, active upper.", "Dropping the jaw AND spreading the lips together = tension and stumbling on S-words.", "Feeling awkward is normal: film myself, copy a BBC presenter on mute, keep forehead and neck still.", "Smile: slight, in the cheeks and eyes, never a wide stretched smile (it flattens British vowels). Big inner space = start of a yawn, not a huge mouth.", "No force anywhere: tight cheeks = pushing too hard."], "rows": []}, {"level": 2, "title": "Tongue", "paras": [], "bullets": ["Use the TIP: a small sharp point of contact, not a big patch. Tip = crisp; patch = thick, mushy (大舌头 is a habit, trainable).", "t, d, n, l: tip on the ridge just behind the top teeth (slide back to the bump), not the teeth. Quick light tap, rest of the tongue loose. Clarity = speed, not pressure.", "L: tip stays on the ridge, voice flows round the sides. Light L at the start (lovely), dark L at the end (full ≈ fu-o).", "s, z: tip NEAR the ridge (not in the teeth gap = lisp); sides on upper side teeth, narrow channel; teeth lightly closed. Drill: t-sss, sss-zzz. Start S-words with a relaxed held sss, no extra \"e\".", "sh: lips round forward, tongue slightly back from the ridge.", "th: tip lightly between the teeth. r: tip lifts and curls slightly, touching nothing.", "k, g: tip down behind the bottom teeth; the back of the tongue lifts to the soft palate (not the throat). Light pop. Before ee/i/e it moves forward. G buzzes, K doesn't. Drill: \"Get a good cake.\" \"I could go back to college.\" ✓", "After every movement the tip returns to rest behind the bottom teeth. Firm, never tense.", "Exactly = ig-ZAK-tlee: k, t, l overlap; t barely heard, tip stays up for the l. Build: tlee → zak-tlee → ig-zak-tlee.", "K/G at the end of a word (back, bag): light complete stop, no \"uh\". Drills: ka-ga, key-go.", "Nasal tongue check: \"na-na-na\" shows the spot and amount of contact."], "rows": []}, {"level": 2, "title": "Final consonants (t, d, k, g)", "paras": [], "bullets": ["Light but complete: the tongue reaches the spot and stops the air, about 30% effort, no extra \"uh\" (cat, not cat-uh).", "Vowel slightly shorter before t/k, longer before d/g.", "Pairs: seat/seed, bit/bid, back/bag."], "rows": []}, {"level": 2, "title": "Vowel pairs", "paras": [], "bullets": ["Long ee vs short i: smile, tense, hold vs relaxed, quick. seat/sit, sheep/ship, leave/live.", "Long oo vs short u: tight round lips like Mandarin \"wū\", held longer vs loose and lazy like \"book\". pool/pull, fool/full, food/foot. Pause between the words; \"food\" → \"fool\".", "Fool is ONE syllable: f blows straight into the vowel, like \"fū\" + l.", "Full drifts to \"fall\": jaw almost closed, same mouth as pull. Works in a sentence: \"My cup is full.\"", "Dark L trick: foolish / fully / balloon, then cut the ending: fool.", "Long ah vs short uh: jaw wide open, tongue low and back, held longer, no r vs relaxed, jaw a little open, quick. cart/cut, heart/hut, calm/come, dark/duck.", "Practise every pair in quick succession too: pool/pull, fool/full, cart/cut. Keep the long vowel full length.", "Nothing tense: tongue, lips and face relaxed; the shape just forms.", "e (bed): jaw half open, tip behind bottom teeth, tongue front mid-height, very slight corner pull.", "a (bag): jaw drops further, tongue low and flat, tiny corner pull; jaw does the work.", "I (my): open \"ah\" glides up to \"ee\", jaw closing a little. No stretching.", "oi (boy): rounded \"aw\" with lips forward glides to \"ee\" as the lips unround.", "ow (now): \"ah\" glides to \"oo\" as the lips round.", "Drill: bed, bag, my, boy, now."], "rows": []}, {"level": 2, "title": "Syllables and word stress", "paras": [], "bullets": ["Syllable = one beat around one vowel sound, like one Chinese character. Split words into beats: ba-na-na, com-pu-ter, ex-act-ly. Count vowel sounds, not letters.", "Stressed syllable: louder, longer, slightly higher; the rest quick and weak.", "1st: PROgrammer, TRAding, PROduct, SYStem, MARket", "2nd: deVELop, deVELoper, deVELopment, comPUter, eXACTly (/ɪɡˈzæktli/), enVIronment, imPORtant", "3rd: engiNEER, underSTAND, informATION, opporTUNity", "Families shift: PHOtograph, phoTOGraphy, photoGRAPHic"], "rows": []}, {"level": 2, "title": "Stumble words", "paras": [], "bullets": ["st/str clusters and weak first beats; nerves cut the airflow.", "Stutter = STUH-tuh: sss-tutter; works in \"I sometimes stutter.\"", "Stressed: rest → trest → strest.", "Again = uh-GEN: tiny uh, G from the back, short e, n with tip on the ridge. \"Say it again.\"", "Should: round the lips forward for sh, don't stretch."], "rows": []}, {"level": 2, "title": "Tips for Mandarin speakers", "paras": [], "bullets": ["**Rhythm:** Mandarin gives every syllable equal weight; English squashes the unstressed ones. Big beats on key words, the rest small and quick.", "**Linking:** join words together like one long word: \"turn_it_off\", \"an_apple\", \"pick_it_up\".", "**Melody, not tones:** pitch carries meaning across the whole sentence, not on each word. Avoid a flat or choppy line; let it flow and fall at the end.", "**Pyramid Principle (金字塔):** conclusion first, then two or three supporting points.", "**Copy a model:** shadow one posh speaker daily (e.g. Emma Watson or a BBC Radio 4 presenter), copying the rhythm and melody, not only the sounds."], "rows": []}, {"level": 2, "title": "Clarity tips", "paras": [], "bullets": ["Finish every word, lightly.", "Lips do real work: round for oo/w/sh, close fully for p/b/m.", "Stress the right syllable (most important).", "Slow down on names, numbers, key points.", "Keep long vowels full length.", "Speak in chunks: \"In my view... we should... fix this first.\""], "rows": []}, {"level": 2, "title": "The posh, relaxed sound (慵懒)", "paras": [], "bullets": ["Relaxed low larynx (start of a yawn), slow stretched key vowels, no rush, light consonants, drop the r after vowels. Unhurried, not slow.", "Pitch: the stressed word jumps up then slides down inside it (co-o-ome ↘, after-NOO-oon ↘). Questions dip then rise (in the GAR-den? ↗).", "Practice passage: \"Oh, DAAR-ling... how AB-so-lute-ly LOVE-ly to see you. I was RAA-ther HO-ping you'd COME. Shall we have a cup of TEA... in the GAAR-den? It's FRIGHT-ful-ly WARM... this af-ter-NOON.\"", "Stretch: Oh, daar-ling, raa-ther, gaar-den, warm, tea, -noon. Weak and quick: to, was, you'd, a, of, in, the. Use \"you'd\", not \"you would\".", "Frightfully: moving vowel I (ah → ee), then fright-ful-ly with the L.", "Pauses: after \"darling\", before \"in the garden\", before \"this afternoon\"; breathe there.", "Crisp but light t/d: absolutely, frightfully, you'd, garden."], "rows": []}];
+const accSec = p => ACC_NOTES.find(s=>s.title.startsWith(p)) || {title:p, paras:[], bullets:[], rows:[]};
+const accMd = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const accDay = d => { const x=new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+const accMonday = d => { const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
+const ACC_DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const ACC_ICON_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const ACC_ICON_STOP='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
+const ACC_ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+
+/* Daily routine: from "Daily practice plan" in the notes */
+const ACC_PLAN=[
+  {id:"warmup", when:"Morning", what:"Warm-up: Part 1, steps 1–8", mins:"10–13 min", go:"speak-warmup", btn:"Start warm-up"},
+  {id:"shadow", when:"Commute or lunch", what:"Shadow a BBC Radio 4 presenter or posh speaker: copy rhythm, linking and melody", mins:"5 min", link:"https://www.bbc.co.uk/sounds", btn:"Open BBC Sounds"},
+  {id:"drills", when:"Evening", what:"Today's focus drills", mins:"5 min", go:"speak-drills", btn:"Start drills"},
+  {id:"retell", when:"Evening", what:"Retell one thing from my day in 1 minute: headline first, then 2–3 points; record it", mins:"2 min", go:"speak-record", btn:"Record"},
+  {id:"focus", when:"All day", what:"Use today's ONE focus in easy moments (coffee, small talk)", mins:"", opt:true}
+];
+const ACC_CORE=ACC_PLAN.filter(p=>!p.opt).map(p=>p.id);
+
+/* Weekly rotation, with drills taken from Part 3 of the notes. Index = getDay() (0 = Sunday). */
+const ACC_WEEK={
+  1:{focus:"Final consonants t/d/k/g + linking",
+     how:["Light but complete: the tongue reaches the spot and stops the air, about 30% effort, no extra \"uh\" (cat, not cat-uh).","Vowel slightly shorter before t/k, longer before d/g.","K/G at the end of a word (back, bag): light complete stop, no \"uh\".","**Linking:** join words together like one long word."],
+     lines:[["seat / seed","seat. seed."],["bit / bid","bit. bid."],["back / bag","back. bag."],["cat, not cat-uh","cat"],["Get a good cake."],["I could go back to college."],["turn_it_off","turn it off"],["an_apple","an apple"],["pick_it_up","pick it up"]]},
+  2:{focus:"Vowel pairs: seat/sit, pool/pull, cart/cut",
+     how:["**Long ee vs short i:** smile, tense, hold vs relaxed, quick.","**Long oo vs short u:** tight round lips like Mandarin \"wū\", held longer vs loose and lazy like \"book\".","**Long ah vs short uh:** jaw wide open, tongue low and back, held longer, no r vs relaxed, jaw a little open, quick.","Pause between the words first, then say each pair in quick succession. Keep the long vowel full length."],
+     lines:[["seat / sit","seat. sit."],["sheep / ship","sheep. ship."],["leave / live","leave. live."],["pool / pull","pool. pull."],["fool / full","fool. full."],["food / foot","food. foot."],["cart / cut","cart. cut."],["heart / hut","heart. hut."],["calm / come","calm. come."],["dark / duck","dark. duck."],["My cup is full."],["foolish, fully, balloon → fool","foolish. fully. balloon. fool."]]},
+  3:{focus:"Moving vowels + lips (upper lip lift, rounding)",
+     how:["**I (my):** open \"ah\" glides up to \"ee\", jaw closing a little. **oi (boy):** rounded \"aw\" glides to \"ee\" as the lips unround. **ow (now):** \"ah\" glides to \"oo\" as the lips round.","**Balloon cue:** lift the top of the cheeks and the upper lip so it rests close to the upper teeth (贴紧上牙).","**Rounded lips (both lips)** for oo, or, w, sh: like softly blowing out a candle.","Lower lip rides on the jaw, never pushes down."],
+     lines:[["bed, bag, my, boy, now"],["day, make, go, show"],["near, hair, tour"],["see, car, tea"],["go, no, show, who"],["we, woo, show, sure"],["Oh, how lovely."],["Shall we have a cup of tea?"]]},
+  4:{focus:"Word stress + rhythm (big beats, small beats)",
+     how:["Stressed syllable: louder, longer, slightly higher; the rest quick and weak.","Count vowel sounds, not letters: ba-na-na, com-pu-ter, ex-act-ly.","**Rhythm:** big beats on key words, the rest small and quick.","Speak in chunks."],
+     lines:[["PROgrammer, TRAding, PROduct, SYStem, MARket","programmer, trading, product, system, market"],["deVELop, deVELoper, deVELopment","develop, developer, development"],["comPUter, eXACTly, enVIronment, imPORtant","computer, exactly, environment, important"],["engiNEER, underSTAND, informATION, opporTUNity","engineer, understand, information, opportunity"],["PHOtograph, phoTOGraphy, photoGRAPHic","photograph, photography, photographic"],["In my view... we should... fix this first."]]},
+  5:{focus:"Stumble words + airflow (st/str, s-words)",
+     how:["**Airflow first:** breathe out a little, then speak on the moving breath.","Hard words (s, st, str): air first, sound rides on it. Start S-words with a relaxed held sss, no extra \"e\".","s, z: tip NEAR the ridge, narrow channel of air. Drill: t-sss, sss-zzz.","Should: round the lips forward for sh, don't stretch."],
+     lines:[["sss-tutter → stutter","stutter"],["I sometimes stutter."],["rest → trest → strest","rest. stressed."],["uh-GEN: Say it again.","Say it again."],["should, sure"],["tlee → zak-tlee → ig-zak-tlee","exactly"]]},
+  6:{focus:"Posh passage: melody, stretched vowels, pauses",
+     how:["Relaxed low larynx (start of a yawn), slow stretched key vowels, no rush, light consonants, drop the r after vowels. Unhurried, not slow.","Pitch: the stressed word jumps up then slides down inside it (co-o-ome ↘, after-NOO-oon ↘). Questions dip then rise (in the GAR-den? ↗).","**Stretch:** Oh, daar-ling, raa-ther, gaar-den, warm, tea, -noon. **Weak and quick:** to, was, you'd, a, of, in, the.","**Pauses:** after \"darling\", before \"in the garden\", before \"this afternoon\"; breathe there. Crisp but light t/d."],
+     lines:[["Oh, DAAR-ling... how AB-so-lute-ly LOVE-ly to see you.","Oh, darling... how absolutely lovely to see you."],["I was RAA-ther HO-ping you'd COME.","I was rather hoping you'd come."],["Shall we have a cup of TEA... in the GAAR-den?","Shall we have a cup of tea... in the garden?"],["It's FRIGHT-ful-ly WARM... this af-ter-NOON.","It's frightfully warm... this afternoon."],["The whole passage","Oh, darling... how absolutely lovely to see you. I was rather hoping you'd come. Shall we have a cup of tea... in the garden? It's frightfully warm... this afternoon."]]},
+  0:{focus:"Rest, or listen back to the week's recordings and note one improvement",
+     how:["Keep every daily 1-minute recording. Each Sunday compare it with the first week's.","Write one line: what got better, what to focus on next week."], lines:[]}
+};
+
+/* Guided warm-up: the 8 steps of Part 1, with timings from the headings */
+const ACC_WU=[
+  {n:1, secs:30, sec:"1. Mindset"},
+  {n:2, secs:60, sec:"2. Calm down"},
+  {n:3, secs:120, sec:"3. Breath and airflow"},
+  {n:4, secs:120, sec:"4. Free the jaw", say:["go, no, show, who"]},
+  {n:5, secs:120, sec:"5. Lips and face", say:["see, car, tea","we, woo, show, sure","Oh, how lovely.","Shall we have a cup of tea?"]},
+  {n:6, secs:120, sec:"6. Front buzz", say:["My mum makes marmalade.","No one knows my name.","many, money, morning, moon, name","Many men moan on Monday mornings."]},
+  {n:7, secs:60, sec:"7. Tongue tip", say:["The tip of the tongue, the teeth, the lips."]},
+  {n:8, secs:180, sec:"8. All the sounds", sounds:true}
+];
+
+/* ---------- state ---------- */
+const ACC_KEY="ei.accent.v1";
+const AC=(()=>{ try{ return Object.assign({days:{},weeks:{}}, JSON.parse(localStorage.getItem(ACC_KEY)||"{}")); }catch{ return {days:{},weeks:{}}; } })();
+function accSave(){ try{ localStorage.setItem(ACC_KEY, JSON.stringify(AC)); }catch{} }
+function accToday(){ const k=accDay(Date.now()); return AC.days[k]||(AC.days[k]={}); }
+function accMark(id, on=true){ const t=accToday(); if(on) t[id]=Date.now(); else delete t[id]; accSave(); refreshSpeakDot(); }
+function accDoneCount(day){ const t=AC.days[day]||{}; return ACC_CORE.filter(id=>t[id]).length; }
+function accStreak(){
+  let n=0; const d=new Date(); d.setHours(12,0,0,0);
+  if(accDoneCount(accDay(d))<ACC_CORE.length) d.setDate(d.getDate()-1); // today still in progress
+  while(accDoneCount(accDay(d))===ACC_CORE.length){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function refreshSpeakDot(){ const b=$("#speakDot"); if(!b) return; const left=ACC_CORE.length-accDoneCount(accDay(Date.now())); b.hidden=!left; b.textContent=String(left); }
+S.wu = S.wu || {i:0, left:null, timer:null, running:false, ended:false};
+
+/* ---------- audio: recording, playback, beep ---------- */
+const ACC_DB={db:null};
+function accDB(){
+  if(ACC_DB.db) return Promise.resolve(ACC_DB.db);
+  return new Promise((res,rej)=>{ const r=indexedDB.open("ei-accent",1);
+    r.onupgradeneeded=()=>{ r.result.createObjectStore("rec",{keyPath:"id"}); };
+    r.onsuccess=()=>{ ACC_DB.db=r.result; res(r.result); }; r.onerror=()=>rej(r.error); });
+}
+async function recPut(o){ const db=await accDB(); return new Promise((res,rej)=>{ const t=db.transaction("rec","readwrite"); t.objectStore("rec").put(o); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function recAll(){ const db=await accDB(); return new Promise((res,rej)=>{ const q=db.transaction("rec").objectStore("rec").getAll(); q.onsuccess=()=>res(q.result.sort((a,b)=>b.at-a.at)); q.onerror=()=>rej(q.error); }); }
+async function recDel(id){ const db=await accDB(); return new Promise((res,rej)=>{ const t=db.transaction("rec","readwrite"); t.objectStore("rec").delete(id); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const REC={mr:null, stream:null, chunks:[], key:"", started:0, tick:null, mine:{}};
+function recMime(){ for(const m of ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/aac"]){ try{ if(MediaRecorder.isTypeSupported(m)) return m; }catch{} } return ""; }
+async function recStart(key, onTick){
+  if(REC.mr) await recStop();
+  try{ speechSynthesis.cancel(); }catch{}
+  const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}});
+  const mime=recMime(); const mr=new MediaRecorder(s, mime?{mimeType:mime}:undefined);
+  REC.mr=mr; REC.stream=s; REC.chunks=[]; REC.key=key; REC.started=Date.now();
+  mr.ondataavailable=e=>{ if(e.data&&e.data.size) REC.chunks.push(e.data); };
+  mr.start(250);
+  clearInterval(REC.tick); if(onTick) REC.tick=setInterval(()=>onTick((Date.now()-REC.started)/1000), 250);
+}
+function recStop(){
+  return new Promise(res=>{
+    const mr=REC.mr; clearInterval(REC.tick);
+    if(!mr){ res(null); return; }
+    const secs=(Date.now()-REC.started)/1000;
+    mr.onstop=()=>{ const blob=new Blob(REC.chunks,{type:mr.mimeType||REC.chunks[0]&&REC.chunks[0].type||"audio/mp4"});
+      try{ REC.stream.getTracks().forEach(t=>t.stop()); }catch{}
+      REC.mr=null; REC.stream=null; const key=REC.key; REC.key=""; res({blob, secs, key}); };
+    try{ mr.stop(); }catch{ res(null); }
+  });
+}
+let accAudio=null;
+function playBlob(blob){ try{ if(accAudio){ accAudio.pause(); URL.revokeObjectURL(accAudio.src); } accAudio=new Audio(URL.createObjectURL(blob)); accAudio.play().catch(()=>toast("Couldn't play this recording.")); }catch{ toast("Couldn't play this recording."); } }
+let accCtx=null;
+function accUnlockAudio(){ try{ accCtx=accCtx||new (window.AudioContext||window.webkitAudioContext)(); if(accCtx.state==="suspended") accCtx.resume(); }catch{} }
+function accBeep(){ try{ accUnlockAudio(); const t=accCtx.currentTime; [0,0.28].forEach(d=>{ const o=accCtx.createOscillator(), g=accCtx.createGain(); o.frequency.value=880; g.gain.setValueAtTime(0.0001,t+d); g.gain.exponentialRampToValueAtTime(0.25,t+d+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.22); o.connect(g).connect(accCtx.destination); o.start(t+d); o.stop(t+d+0.25); }); }catch{} try{ navigator.vibrate&&navigator.vibrate([120,80,120]); }catch{} }
+function recErr(e){ const n=e&&e.name; if(n==="NotAllowedError"||n==="SecurityError") return "Microphone access is off. Allow it for this app in iPhone Settings, then try again."; if(n==="NotFoundError") return "No microphone found."; return "Couldn't start recording."; }
+const mmss = s => { s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+
+/* A practice line: text to read, a play button (British voice) and record / play-mine buttons */
+function accLine(text, say, key){
+  const s=say===undefined?text:say;
+  return `<div class="acl"><div class="acl-t serif">${esc(text)}</div><div class="acl-b">
+    ${s&&canSpeak?`<button class="speak" type="button" data-say="${esc(s)}" aria-label="Play: ${esc(s)}">${ICON_SPEAK}</button>`:""}
+    ${canRecord?`<button class="speak acl-rec" type="button" data-rec="${esc(key)}" aria-label="Record yourself">${ACC_ICON_MIC}</button><button class="speak" type="button" data-mine="${esc(key)}" aria-label="Play my recording" ${REC.mine[key]?"":"hidden"}>${ACC_ICON_PLAY}</button>`:""}
+  </div></div>`;
+}
+function bindLines(root){
+  root.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
+  root.querySelectorAll("[data-rec]").forEach(b=>b.onclick=async()=>{
+    const key=b.dataset.rec;
+    if(REC.mr && REC.key===key){ const r=await recStop(); b.classList.remove("on"); b.innerHTML=ACC_ICON_MIC;
+      if(r&&r.blob.size){ REC.mine[key]=r.blob; const m=root.querySelector(`[data-mine="${CSS.escape(key)}"]`); if(m) m.hidden=false; playBlob(r.blob); } return; }
+    root.querySelectorAll(".acl-rec.on").forEach(x=>{ x.classList.remove("on"); x.innerHTML=ACC_ICON_MIC; });
+    try{ await recStart(key); b.classList.add("on"); b.innerHTML=ACC_ICON_STOP; }catch(e){ toast(recErr(e)); }
+  });
+  root.querySelectorAll("[data-mine]").forEach(b=>b.onclick=()=>{ const x=REC.mine[b.dataset.mine]; if(x) playBlob(x); });
+}
+function accBullets(list){ return list.length?`<ul class="acc-ul">${list.map(x=>`<li>${accMd(x)}</li>`).join("")}</ul>`:""; }
+function accSoundRows(rows, play){
+  const [h,...body]=rows;
+  return `<div class="tbl-wrap"><table class="fam acc-snd"><thead><tr>${h.map(c=>`<th>${esc(c)}</th>`).join("")}${play?"<th></th>":""}</tr></thead><tbody>${body.map(r=>`<tr><td class="ip">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2]||"")}</td>${play&&canSpeak?`<td><button class="speak" type="button" data-say="${esc(r[1].replace(/\s*\/\s*/g,", "))}" aria-label="Play ${esc(r[1])}">${ICON_SPEAK}</button></td>`:""}</tr>`).join("")}</tbody></table></div>`;
+}
+function accSounds(play){
+  return ["Single vowels","Moving vowels","Consonants"].map(p=>{ const s=accSec(p); return `<h3 class="acc-h3">${esc(s.title)}</h3>${accSoundRows(s.rows, play)}`; }).join("");
+}
+
+/* ---------- screens ---------- */
+function renderSpeak(v, sub){
+  REC.mine = sub===S.accSub ? REC.mine : {};
+  S.accSub = sub;
+  if(sub!=="warmup") accStopTimer();
+  if(sub==="warmup") return renderWarmup(v);
+  if(sub.startsWith("drills")) return renderDrills(v, sub==="drills"?new Date().getDay():+sub.slice(7));
+  if(sub==="record") return renderRecordings(v);
+  if(sub==="cues") return renderAccNotes(v, "cues");
+  if(sub==="notes") return renderAccNotes(v, "notes");
+  return renderSpeakToday(v);
+}
+function renderSpeakToday(v){
+  const now=new Date(), dow=now.getDay(), today=accToday(), W=ACC_WEEK[dow];
+  const done=accDoneCount(accDay(now)), streak=accStreak();
+  setHead(`Speak<small>${ACC_DAYNAMES[dow]}</small>`);
+  const mon=accMonday(now); const week=[...Array(7)].map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
+  const wk=accDay(mon);
+  v.innerHTML=`<div class="stack">
+    <div class="fcard acc-focus">
+      <p class="label">Today's focus</p>
+      <p class="serif" style="font-size:21px;font-weight:700;line-height:1.3;margin-top:4px">${esc(W.focus)}</p>
+      <div class="row" style="margin-top:10px"><a class="btn" href="#speak-drills">${dow===0?"Weekly review":"Start drills"}</a><a class="btn ghost" href="#speak-cues">Cues before I speak</a></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>${done}/${ACC_CORE.length}</b><span>done today</span></div>
+      <div class="stat"><b>${streak}</b><span>day streak</span></div>
+      <div class="stat"><b>${week.filter(d=>accDoneCount(accDay(d))===ACC_CORE.length).length}</b><span>full days this week</span></div>
+    </div>
+    <div class="acc-week" aria-label="This week">${week.map(d=>{ const k=accDay(d), n=accDoneCount(k), isT=k===accDay(now); return `<div class="acc-wd ${isT?"t":""}"><span>${"MTWTFSS"[(d.getDay()+6)%7]}</span><i class="${n===ACC_CORE.length?"full":n?"part":""}"></i></div>`; }).join("")}</div>
+    <div class="block"><h2 class="sec">Today's plan · about 25 minutes</h2>
+    <div class="list">${ACC_PLAN.map(p=>{ const on=!!today[p.id]; return `<div class="acc-item ${on?"done":""}">
+      <button class="acc-chk" type="button" data-chk="${p.id}" aria-pressed="${on}" aria-label="${on?"Done":"Mark done"}: ${esc(p.what)}">${on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':""}</button>
+      <div class="acc-body"><div class="small muted">${esc(p.when)}${p.mins?` · ${esc(p.mins)}`:""}</div>
+        <div class="acc-what">${esc(p.id==="drills"?"Focus drills: "+W.focus:p.what)}</div>
+        ${p.go?`<a class="small" href="#${p.go}">${esc(p.btn)} →</a>`:p.link?`<a class="small" href="${p.link}" target="_blank" rel="noopener">${esc(p.btn)} ↗</a>`:""}</div></div>`; }).join("")}</div>
+    <p class="note" style="margin-top:8px">${esc(accSec("Daily practice plan").paras[0]||"")}</p></div>
+    ${dow===0?accWeeklyCheck(wk):""}
+    <div class="block"><h2 class="sec">Reference</h2>
+      <div class="list">
+        <a class="item" href="#speak-warmup"><div class="body"><div class="hw" style="font-size:17px">Warm-up, step by step</div><div class="gist">8 steps with timers, about 10 minutes</div></div></a>
+        <a class="item" href="#speak-cues"><div class="body"><div class="hw" style="font-size:17px">Cues before I speak</div><div class="gist">Chin, cheeks, airflow, buzz, short phrases; organise your thoughts</div></div></a>
+        <a class="item" href="#speak-drills-1"><div class="body"><div class="hw" style="font-size:17px">Drills for every day</div><div class="gist">The weekly rotation, Monday to Sunday</div></div></a>
+        <a class="item" href="#speak-record"><div class="body"><div class="hw" style="font-size:17px">My recordings</div><div class="gist">Daily 1-minute retells, to compare each Sunday</div></div></a>
+        <a class="item" href="#speak-notes"><div class="body"><div class="hw" style="font-size:17px">All my notes</div><div class="gist">Voice, lips and jaw, tongue, vowels, stress, the posh sound, all sounds</div></div></a>
+      </div></div>
+  </div>`;
+  v.querySelectorAll("[data-chk]").forEach(b=>b.onclick=()=>{ const id=b.dataset.chk; accMark(id, !accToday()[id]); renderSpeakToday(v); });
+  accBindWeekly(v, wk);
+}
+function accWeeklyCheck(wk){
+  const w=AC.weeks[wk]||{};
+  return `<div class="block stack" style="gap:10px"><h2 class="sec" style="margin:0">Sunday check</h2>
+    <p class="small muted">Listen to this week's 1-minute recording next to your first week's, then write one line each.</p>
+    <a class="btn ghost" href="#speak-record">Compare recordings</a>
+    <label class="f">What got better<input type="text" id="accBetter" value="${esc(w.better||"")}"></label>
+    <label class="f">Focus for next week<input type="text" id="accNext" value="${esc(w.next||"")}"></label></div>`;
+}
+function accBindWeekly(v, wk){
+  ["accBetter","accNext"].forEach(id=>{ const el=v.querySelector("#"+id); if(!el) return; el.oninput=()=>{ const w=AC.weeks[wk]||(AC.weeks[wk]={}); w[id==="accBetter"?"better":"next"]=el.value; accSave(); }; });
+}
+
+/* Warm-up player */
+function accStopTimer(){ clearInterval(S.wu.timer); S.wu.timer=null; S.wu.running=false; }
+function renderWarmup(v){
+  const W=S.wu, step=ACC_WU[W.i], s=accSec(step.sec);
+  if(W.left===null) W.left=step.secs;
+  setHead(`Warm-up<small>${W.i+1} of ${ACC_WU.length}</small>`, "speak");
+  const title=s.title.replace(/^\d+\.\s*/,"").replace(/\s*\(.*?\)\s*$/,"").replace(/,\s*\d+ minutes$/,"");
+  v.innerHTML=`<div class="stack">
+    <div class="progress"><i style="width:${Math.round(W.i/ACC_WU.length*100)}%"></i></div>
+    <div class="fcard stack" style="gap:12px">
+      <div class="row" style="justify-content:space-between"><p class="label">Step ${step.n}</p><span class="chip plain">${mmss(step.secs)}</span></div>
+      <h2 class="serif" style="font-size:26px;margin:0;line-height:1.2">${esc(title)}</h2>
+      ${s.paras.map(p=>`<p class="small muted">${accMd(p)}</p>`).join("")}
+      ${accBullets(s.bullets)}
+      ${step.say?`<div class="stack" style="gap:8px">${step.say.map((t,i)=>accLine(t,undefined,"wu"+step.n+"-"+i)).join("")}</div>`:""}
+      ${step.sounds?accSounds(true):""}
+    </div>
+    <div class="acc-bar"><div class="acc-timer ${W.ended?"end":""}" aria-live="polite"><b id="wuLeft">${mmss(W.left)}</b><span>${W.ended?"Time's up. Next when you're ready.":W.running?"Keep going":"Tap Start when you begin"}</span></div>
+    <div class="row acc-nav">
+      <button class="btn ghost" type="button" id="wuPrev" ${W.i===0?"disabled":""}>Back</button>
+      <button class="btn ghost" type="button" id="wuGo">${W.running?"Pause":W.ended?"Restart":"Start"}</button>
+      <button class="btn" type="button" id="wuNext">${W.i===ACC_WU.length-1?"Finish":"Next"}</button>
+    </div></div>
+  </div>`;
+  bindLines(v);
+  const show=()=>{ const el=$("#wuLeft"); if(el) el.textContent=mmss(W.left); };
+  $("#wuGo").onclick=()=>{ accUnlockAudio();
+    if(W.running){ accStopTimer(); renderWarmup(v); return; }
+    if(W.ended){ W.left=step.secs; W.ended=false; }
+    W.running=true; const endAt=Date.now()+W.left*1000;
+    W.timer=setInterval(()=>{ W.left=Math.max(0,(endAt-Date.now())/1000); show(); if(W.left<=0){ accStopTimer(); W.ended=true; accBeep(); if(route().v==="speak"&&S.accSub==="warmup") renderWarmup(v); } },250);
+    renderWarmup(v); };
+  const move=d=>{ accStopTimer(); W.i=Math.min(ACC_WU.length-1,Math.max(0,W.i+d)); W.left=null; W.ended=false; renderWarmup(v); window.scrollTo(0,0); };
+  $("#wuPrev").onclick=()=>move(-1);
+  $("#wuNext").onclick=()=>{ if(W.i===ACC_WU.length-1){ accStopTimer(); accMark("warmup"); W.i=0; W.left=null; W.ended=false; toast("Warm-up done. Nice work."); go("speak"); } else move(1); };
+}
+
+/* Drills for one day of the rotation */
+function renderDrills(v, dow){
+  const W=ACC_WEEK[dow], isToday=dow===new Date().getDay();
+  setHead(`${ACC_DAYNAMES[dow]} drills`, "speak");
+  const order=[1,2,3,4,5,6,0];
+  v.innerHTML=`<div class="stack">
+    <div class="filters">${order.map(d=>`<a class="fbtn" href="#speak-drills-${d}" aria-pressed="${d===dow}" style="text-decoration:none;display:inline-flex;align-items:center">${ACC_DAYNAMES[d].slice(0,3)}${d===new Date().getDay()?" ·":""}</a>`).join("")}</div>
+    <div class="fcard stack" style="gap:10px"><p class="label">Focus</p><p class="serif" style="font-size:21px;font-weight:700;line-height:1.3">${esc(W.focus)}</p>${accBullets(W.how)}</div>
+    ${W.lines.length?`<div class="block stack" style="gap:8px"><h2 class="sec" style="margin:0">Say each one</h2>
+      <p class="small muted">${canSpeak?"Tap the speaker to hear it":"Read it aloud"}${canRecord?", the microphone to record yourself (tap again to stop and hear it back), and ▶ to replay yours":""}.</p>
+      ${W.lines.map((l,i)=>accLine(l[0], l[1], "d"+dow+"-"+i)).join("")}</div>`
+      :accWeeklyCheck(accDay(accMonday(Date.now())))}
+    ${dow===6?`<p class="note">Copy the melody of a posh speaker too: shadow a BBC Radio 4 presenter for a few minutes.</p>`:""}
+    ${isToday?`<button class="btn block ${accToday().drills?"ghost":""}" type="button" id="drDone">${accToday().drills?"Drills done today ✓":"Mark today's drills done"}</button>`:""}
+  </div>`;
+  bindLines(v); accBindWeekly(v, accDay(accMonday(Date.now())));
+  const d=$("#drDone"); if(d) d.onclick=()=>{ accMark("drills", !accToday().drills); renderDrills(v, dow); if(accToday().drills) toast("Drills ticked off."); };
+}
+
+/* 1-minute retell recordings */
+async function renderRecordings(v){
+  setHead("My recordings", "speak");
+  const recs=await recAll().catch(()=>[]);
+  if(route().v!=="speak"||S.accSub!=="record") return;
+  const recording=!!(REC.mr&&REC.key==="retell");
+  const first=recs[recs.length-1], last=recs[0];
+  const byWeek={}; recs.forEach(r=>{ const k=accDay(accMonday(r.at)); (byWeek[k]=byWeek[k]||[]).push(r); });
+  v.innerHTML=`<div class="stack">
+    <div class="fcard stack" style="gap:10px">
+      <p class="label">Today's 1-minute retell</p>
+      <p class="serif" style="font-size:18px">Retell one thing from your day: headline first, then 2–3 points.</p>
+      ${canRecord?`<button class="acc-big ${recording?"on":""}" type="button" id="rtBtn" aria-label="${recording?"Stop recording":"Start recording"}">${recording?ACC_ICON_STOP:ACC_ICON_MIC}</button>
+        <p class="acc-clock" id="rtClock">${recording?mmss((Date.now()-REC.started)/1000):"Tap to record"}</p>`
+        :`<div class="banner warn">This browser can't record. Use your iPhone's Voice Memos app instead.</div>`}
+    </div>
+    ${first&&last&&first!==last?`<div class="block stack" style="gap:8px"><h2 class="sec" style="margin:0">Compare</h2>
+      <div class="row"><button class="btn ghost" type="button" data-play="${esc(first.id)}">▶ First (${esc(new Date(first.at).toLocaleDateString("en-GB",{day:"numeric",month:"short"}))})</button>
+      <button class="btn ghost" type="button" data-play="${esc(last.id)}">▶ Latest (${esc(new Date(last.at).toLocaleDateString("en-GB",{day:"numeric",month:"short"}))})</button></div></div>`:""}
+    <div class="block"><h2 class="sec">All recordings</h2>
+    ${recs.length?Object.entries(byWeek).map(([wk,rs])=>`<p class="small muted" style="margin:10px 0 6px">Week of ${esc(new Date(wk).toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</p>
+      <div class="list">${rs.map(r=>`<div class="acc-item"><button class="speak" type="button" data-play="${esc(r.id)}" aria-label="Play">${ACC_ICON_PLAY}</button>
+        <div class="acc-body"><div class="acc-what">${esc(new Date(r.at).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"}))}</div><div class="small muted">${mmss(r.secs)}</div></div>
+        <button class="btn quiet" type="button" data-del="${esc(r.id)}">Delete</button></div>`).join("")}</div>`).join("")
+      :`<p class="note">No recordings yet. They stay on this phone only and aren't synced.</p>`}
+    </div></div>`;
+  const map=Object.fromEntries(recs.map(r=>[r.id,r]));
+  v.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{ const r=map[b.dataset.play]; if(r) playBlob(r.blob); });
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Tap to delete"; return; } await recDel(b.dataset.del); renderRecordings(v); });
+  const rb=$("#rtBtn"); if(rb) rb.onclick=async()=>{
+    if(REC.mr&&REC.key==="retell"){ const r=await recStop(); if(r&&r.blob.size){ await recPut({id:"r"+Date.now(), at:Date.now(), secs:r.secs, blob:r.blob, mime:r.blob.type}); accMark("retell"); toast("Saved. Retell ticked off for today."); } renderRecordings(v); return; }
+    try{ await recStart("retell", s=>{ const c=$("#rtClock"); if(c) c.textContent=mmss(s)+(s>=60?" · time to wrap up":""); if(s>=90) rb.click(); }); renderRecordings(v); }catch(e){ toast(recErr(e)); }
+  };
+}
+
+/* Notes: Part 2 cues, Part 3 detail, all sounds */
+function renderAccNotes(v, which){
+  const part=t=>{ const i=ACC_NOTES.findIndex(s=>s.level===1&&s.title.startsWith(t)); const out=[]; for(let k=i+1;k<ACC_NOTES.length&&ACC_NOTES[k].level>1;k++) out.push(ACC_NOTES[k]); return {head:ACC_NOTES[i], subs:out}; };
+  const sec=s=>`${s.paras.map(p=>`<p class="small muted">${accMd(p)}</p>`).join("")}${accBullets(s.bullets)}`;
+  if(which==="cues"){
+    const p2=part("Part 2");
+    setHead("Cues before I speak", "speak");
+    v.innerHTML=`<div class="stack"><div class="fcard">${sec(p2.head)}</div>${p2.subs.map(s=>`<div class="block"><h2 class="sec">${esc(s.title)}</h2>${sec(s)}</div>`).join("")}</div>`;
+    return;
+  }
+  const p3=part("Part 3");
+  setHead("My accent notes", "speak");
+  v.innerHTML=`<div class="stack">
+    <p class="small muted">From your English pronunciation practice notes.</p>
+    ${p3.subs.map(s=>`<details class="grp"><summary>${esc(s.title)}</summary><div class="in">${sec(s)}</div></details>`).join("")}
+    <details class="grp"><summary>All the sounds (IPA)</summary><div class="in">${accSounds(true)}</div></details>
+    <details class="grp"><summary>Tracking progress</summary><div class="in">${sec(accSec("Track progress"))}</div></details>
+  </div>`;
+  bindLines(v);
+}
+
 /* ---------- routing ---------- */
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -919,6 +1270,7 @@ function route(){
   if(h.startsWith("edit-")) return {v:"edit", id:h.slice(5)};
   if(h.startsWith("look-")) return {v:"look", word:h.slice(5).replace(/-+/g," ").trim()};
   if(h==="lookup") return {v:"lookup"};
+  if(h==="speak"||h.startsWith("speak-")) return {v:"speak", sub:h.slice(6)||"today"};
   if(["practise","add","backup","words","find"].includes(h)) return {v:h};
   return {v:"words"};
 }
@@ -929,6 +1281,7 @@ function softRender(force){
   const typing = a && (a.tagName==="TEXTAREA" || (a.tagName==="INPUT" && a.type!=="button"));
   if(!S.rendered || S.waiting){ render(); return; }
   if(r.v==="edit"||r.v==="add"||r.v==="practise"&&S.sess) return;
+  if(r.v==="speak") return;
   if(typing && !force) return;
   if(typing && a.id) { const id=a.id, val=a.value, pos=a.selectionStart; render(); const n=document.getElementById(id); if(n){ n.value=val; n.focus(); try{n.setSelectionRange(pos,pos);}catch{} } return; }
   render();
@@ -944,7 +1297,7 @@ function setHead(title, back, right){
 function render(){
   const r=route(); const v=$("#view");
   document.querySelectorAll("nav.tabs a").forEach(a=>{ const t=a.dataset.tab; const on = t===r.v || (t==="words" && (r.v==="word"||r.v==="find")) || (t==="add" && r.v==="edit"); if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-  refreshBadge();
+  refreshBadge(); try{ refreshSpeakDot(); }catch{}
   if(S.mode==="loading"){ setHead("English Intuition"); v.innerHTML='<div class="empty">Opening your dictionary…</div>'; return; }
   S.waiting = S.mode==="db" && !S.loaded;
   S.rendered = !S.waiting;
@@ -955,6 +1308,7 @@ function render(){
   if(r.v==="practise") return renderPractise(v);
   if(r.v==="backup") return renderBackup(v);
   if(r.v==="find") return renderFind(v);
+  if(r.v==="speak") return renderSpeak(v, r.sub);
   return renderWords(v);
 }
 function notes(){
