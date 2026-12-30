@@ -1342,11 +1342,11 @@ function renderWords(v){
   v.innerHTML = `<div class="stack">
     ${notes()}
     <form class="capture" id="capForm" autocomplete="off">
-      <input type="text" id="capIn" placeholder="New word: look up and save…" aria-label="Look up and save a new word" enterkeyhint="go" autocapitalize="none">
+      <input type="text" id="capIn" placeholder="A word, or describe what you mean…" aria-label="Look up a word, or describe what you mean" enterkeyhint="go" autocapitalize="none">
       <button class="btn ghost" type="button" id="pasteBtn">Paste</button>
-      <button class="btn" type="submit">Add</button>
+      <button class="btn" type="submit" id="capGo">Add</button>
     </form>
-    <a class="small" href="#find" style="margin-top:-6px">Not sure of a word? Describe it, or write what you want to say</a>
+    <p class="small muted" id="capHint" style="margin-top:-6px">Type a word to save it, or a description or sentence to find the right words. <a href="#find">Describe it</a></p>
     ${accountBanner()}
     ${checkCard()}
     <input type="search" id="searchIn" placeholder="Search your words" value="${esc(S.q)}" aria-label="Search your words">
@@ -1370,12 +1370,40 @@ function renderWords(v){
       const w=t.split(/\s+/).slice(0,6).join(" "); $("#capIn").value=w; capture(w); }
     catch{ toast("Couldn't read the clipboard. Long-press the box and paste instead."); }
   };
-  $("#capForm").onsubmit = ev=>{ ev.preventDefault(); capture($("#capIn").value); };
-  $("#searchIn").onkeydown = ev=>{ if(ev.key!=="Enter") return; ev.preventDefault(); const t=ev.target.value.trim(); if(!t) return; S.q=""; if(S.entries.has(slug(t))) go("w-"+slug(t)); else capture(t); };
+  $("#capForm").onsubmit = ev=>{ ev.preventDefault(); smartCapture($("#capIn").value); };
+  $("#capIn").addEventListener("input", ev=>capModeUI(ev.target.value));
+  $("#searchIn").onkeydown = ev=>{ if(ev.key!=="Enter") return; ev.preventDefault(); const t=ev.target.value.trim(); if(!t) return; S.q=""; if(S.entries.has(slug(t))) go("w-"+slug(t)); else smartCapture(t); };
   $("#searchIn").oninput = ev=>{ S.q=ev.target.value; const pos=ev.target.selectionStart; renderWords(v); const n=$("#searchIn"); n.focus(); try{n.setSelectionRange(pos,pos);}catch{} };
 }
 /* --- Describe it: find the word, or the natural way to say a sentence --- */
 S.find = S.find || {q:"", busy:false, res:null, err:"", n:0};
+// One box for both: a word or short phrase is looked up and saved; a description or sentence goes to Describe it.
+function looksLikeDescription(raw){
+  const t=String(raw||"").trim(); if(!t) return false;
+  const words=t.split(/\s+/).filter(Boolean);
+  if(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(t)) return true;               // Chinese, Japanese, Korean
+  if(/^(how (do|can|would|should) (i|you|we) say|what('?s| is| was) (the|a) (word|phrase|expression)|(a |the )?(word|phrase|expression) for|is there a word|i (want|wanted|would like|'d like) to say|describe|someone who|somebody who|a person who|people who|something (that|which)|when (you|someone|somebody|i|we|they|he|she)|the feeling|the act of|the way)\b/i.test(t)) return true;
+  if(words.length>=3 && /[.?!;:]/.test(t.replace(/(\.\.\.|…)\s*$/,""))) return true;    // sentence punctuation
+  if(words.length>=4 && t.includes(",")) return true;
+  if(words.length>=6) return true;
+  if(words.length===5 && /\b(i|you|he|she|we|they|my|your|his|her|our|their|me|him|them|is|are|was|were)\b/i.test(t)) return true;
+  return false;
+}
+function capModeUI(val){
+  const go=$("#capGo"), hint=$("#capHint"); if(!go||!hint) return;
+  const t=String(val||"").trim(), d=looksLikeDescription(t);
+  go.textContent=d?"Describe":"Add";
+  hint.innerHTML = !t ? `Type a word to save it, or a description or sentence to find the right words. <a href="#find">Describe it</a>`
+    : d ? `This looks like a description or sentence: you'll get the right words and natural ways to say it.`
+    : `This will be looked up and saved as a word.`;
+}
+function smartCapture(raw){
+  const t=String(raw||"").trim(); if(!t) return;
+  if(!looksLikeDescription(t)){ capture(t); return; }
+  const F=S.find; F.q=t; F.res=null; F.err="";
+  const inp=$("#capIn"); if(inp) inp.value="";
+  go("find"); runFind(t);
+}
 function findPrompt(desc){
   return `You are a kind, sharp English coach for an adult learner living in the UK (first language Chinese). She wants to sound natural, not like a translation.
 
@@ -1441,6 +1469,7 @@ function renderFind(v){
         <textarea id="findIn" rows="4" placeholder="For example: It must be a busy day for you, pivoting between new environments, new people and presentations.">${esc(F.q)}</textarea></label>
       <button class="btn" type="submit" ${F.busy?"disabled":""}>${F.busy?'<span class="dots"><i></i><i></i><i></i></span> Thinking':"Help me say it"}</button>
     </form>
+    ${F.q && !F.busy && F.q.trim().split(/\s+/).length<=6 && !/[\u3400-\u9fff]/.test(F.q) && !/[.?!]/.test(F.q) ? `<button class="btn quiet" type="button" id="findAsWord" style="align-self:flex-start;margin-top:-6px">Save “${esc(F.q.trim())}” as a word instead</button>`:""}
     ${F.err?`<div class="banner warn">${esc(F.err)}</div>`:""}
     ${R?`
       ${(R.notes.length||R.phrases.length)?`<div class="cautions stack" style="gap:8px">${R.notes.map(n=>`<p><strong>“${esc(n.word)}”</strong>${n.verdict?` · ${esc(n.verdict)}`:""}<br>${esc(n.note)}</p>`).join("")}${R.phrases.map(x=>`<p><strong>“${esc(x.yours)}”</strong> → <strong>“${esc(x.natural)}”</strong> · more natural${x.why?`<br>${esc(x.why)}`:""}</p>`).join("")}</div>`:""}
@@ -1474,6 +1503,7 @@ function renderFind(v){
   $("#findForm").onsubmit=ev=>{ ev.preventDefault(); runFind(inp.value); };
   inp.onkeydown=ev=>{ if(ev.key==="Enter" && (ev.metaKey||ev.ctrlKey)){ ev.preventDefault(); runFind(inp.value); } };
   inp.oninput=()=>{ F.q=inp.value; };
+  const aw=$("#findAsWord"); if(aw) aw.onclick=()=>{ const w=F.q.trim(); go("words"); capture(w, "", {skipSpell:false}); };
   v.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{ const c=R.candidates[+b.dataset.fs]; if(c){ go("words"); capture(c.word, F.q, {skipSpell:true}); } });
   v.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{ const r=R.rewrites[+b.dataset.fc]; if(r) copyText(r.text); });
   if(!F.q && !R) setTimeout(()=>{ try{ inp.focus(); }catch{} },120);
