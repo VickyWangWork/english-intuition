@@ -219,7 +219,7 @@ details.grp .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}
 
 /* nav */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h)}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.02em;position:relative}
 nav.tabs a svg{width:22px;height:22px}
 nav.tabs a[aria-current="page"]{color:var(--accent)}
@@ -257,6 +257,11 @@ table.acc-snd td{font-size:14px}
 .acc-big{width:84px;height:84px;border-radius:999px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;margin:6px auto 0}
 .acc-big svg{width:34px;height:34px}
 .acc-clock{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+
+/* Loud tab */
+.ld-en{font-size:19px;line-height:1.6}
+.ld-en strong{color:var(--accent)}
+.ld-zh{font-size:15.5px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -274,6 +279,7 @@ table.acc-snd td{font-size:14px}
   <a href="#words" data-tab="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg>Words</a>
   <a href="#practise" data-tab="practise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg>Practise<span class="badge" id="dueBadge" hidden></span></a>
   <a href="#speak" data-tab="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak<span class="badge" id="speakDot" hidden></span></a>
+  <a href="#loud" data-tab="loud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></svg>Loud</a>
   <a href="#add" data-tab="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</a>
   <a href="#backup" data-tab="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>More</a>
 </div></nav>
@@ -1210,7 +1216,7 @@ function renderDrills(v, dow){
 /* 1-minute retell recordings */
 async function renderRecordings(v){
   setHead("My recordings", "speak");
-  const recs=await recAll().catch(()=>[]);
+  const recs=(await recAll().catch(()=>[])).filter(r=>r.kind!=="loud");
   if(route().v!=="speak"||S.accSub!=="record") return;
   const recording=!!(REC.mr&&REC.key==="retell");
   const first=recs[recs.length-1], last=recs[0];
@@ -1263,6 +1269,214 @@ function renderAccNotes(v, which){
   bindLines(v);
 }
 
+/* ---------- Loud: articles to read aloud ---------- */
+const LOUD_BUILTIN = [{"id": "jomo-new-years-eve", "title": "The Quiet Pleasure of a New Year's Eve at Home", "zhTitle": "在家跨年的安静乐趣", "tags": ["JOMO", "wellbeing"], "paragraphs": [{"en": "Around the middle of December, the question starts to arrive: \"So, what are you up to for New Year's?\" It sounds friendly, but it can feel like a test. If your honest answer is \"nothing much\", you may find yourself inventing a party you have no intention of going to.", "zh": "每到十二月中旬，这个问题就开始出现：“跨年有什么安排？”听起来很友好，却有点像一场考试。如果你的真实答案是“没什么特别的”，你可能会忍不住编出一个自己根本不打算去的派对。"}, {"en": "There is a name for the opposite of that anxiety: JOMO, the joy of missing out. It is the calm satisfaction of choosing not to be somewhere, and not feeling sorry about it. You are not left out; you have opted out.", "zh": "这种焦虑的反面有个名字：JOMO，错过的快乐。它是一种主动选择不去某个地方、并且毫不遗憾的平静满足。你不是被落下了，而是自己选择了退出。"}, {"en": "A night in has its own small luxuries. There are no queues for the loo, no overpriced cocktails, and no frantic search for a taxi at one in the morning. You can wear your comfiest jumper, cook something slow, and be in bed before the fireworks have stopped.", "zh": "在家过夜有它自己的小奢侈。不用排队上厕所，不用买贵得离谱的鸡尾酒，也不用凌晨一点疯狂找出租车。你可以穿上最舒服的毛衣，慢慢做一顿饭，烟花还没放完就已经躺在床上。"}, {"en": "It is also a rare chance to look back without an audience. Instead of shouting a countdown, you might write down three things that went well this year and one thing you would like to let go of. It takes ten minutes, and it often says more than a toast.", "zh": "这也是一个难得的、没有观众的回顾时刻。与其大声倒数，不如写下今年进展顺利的三件事，以及一件你想放下的事。只需要十分钟，却往往比一句祝酒词更有分量。"}, {"en": "None of this means parties are bad. If you love a crowded room at midnight, go and enjoy it. The point is simply that a quiet evening is not a failure. Sometimes the best way to welcome a new year is to arrive in it rested.", "zh": "这并不意味着派对不好。如果你喜欢午夜时分热闹的人群，那就尽情去享受。关键只是：安静的夜晚并不是失败。有时候，迎接新年最好的方式，就是神清气爽地走进新的一年。"}], "keywords": [{"w": "intention", "pos": "noun", "ipa": "/ɪnˈtenʃən/", "meaning": "something you plan or mean to do", "zh": "意图；打算"}, {"w": "anxiety", "pos": "noun", "ipa": "/æŋˈzaɪəti/", "meaning": "a worried, uneasy feeling about what might happen", "zh": "焦虑"}, {"w": "satisfaction", "pos": "noun", "ipa": "/ˌsætɪsˈfækʃən/", "meaning": "the pleasant feeling of having what you wanted", "zh": "满足"}, {"w": "overpriced", "pos": "adjective", "ipa": "/ˌəʊvəˈpraɪst/", "meaning": "costing more than it is worth", "zh": "定价过高的"}, {"w": "frantic", "pos": "adjective", "ipa": "/ˈfræntɪk/", "meaning": "hurried and slightly panicked", "zh": "慌乱的；疯狂的"}, {"w": "audience", "pos": "noun", "ipa": "/ˈɔːdiəns/", "meaning": "people watching or listening", "zh": "观众"}], "expressions": [{"phrase": "What are you up to?", "meaning": "a casual way to ask what someone is doing or planning", "example": "What are you up to this weekend?"}, {"phrase": "opt out", "meaning": "choose not to take part", "example": "You can opt out of the office party if you'd rather not go."}, {"phrase": "a night in", "meaning": "an evening spent at home rather than going out", "example": "I'm having a night in with a film and a takeaway."}, {"phrase": "let go of", "meaning": "stop holding on to a feeling, habit or worry", "example": "It's time to let go of last year's mistakes."}]}, {"id": "not-a-transaction", "title": "Talk Like a Person, Not a Transaction", "zhTitle": "像人一样说话，而不是做交易", "tags": ["communication", "relationships"], "paragraphs": [{"en": "We have all met someone who only seems to call when they need something. The conversation is pleasant enough, but you can feel the request coming, like a lorry reversing towards you with its alarm beeping.", "zh": "我们都遇到过这样的人：似乎只有在需要帮忙时才会打电话。谈话本身还算愉快，但你能感觉到请求正在逼近，就像一辆倒车的卡车，警报声嘀嘀作响地朝你开来。"}, {"en": "Transactional talk is speech with a hidden price tag. Every compliment is an investment, every question is research, and every kind word is expected to pay something back. People are quick to sense it, and they quietly keep their distance.", "zh": "功利的说话方式，就是带着隐形价签的言语。每一句赞美都是投资，每一个问题都是调研，每一句好话都指望得到回报。人们很快就能察觉，然后悄悄地保持距离。"}, {"en": "The alternative is not to stop asking for help. It is to make sure that asking is not the only reason you talk. Remember what someone told you last week and ask how it went. Share something useful with no strings attached. Say thank you when you no longer need anything.", "zh": "替代的办法并不是不再求助，而是确保求助不是你和别人说话的唯一理由。记住别人上周跟你说过的事，问问后来怎么样了。分享一些有用的东西，不附带任何条件。在你已经不再需要什么的时候，也说声谢谢。"}, {"en": "There is a practical benefit too. Trust grows slowly and in small, ordinary moments. When you finally do need a favour, you are not a stranger cashing in a coupon; you are a friend asking a friend.", "zh": "这样做也有实际的好处。信任是在细小、平常的时刻里慢慢积累起来的。当你真正需要帮忙时，你不是一个拿着优惠券来兑现的陌生人，而是一个朋友在请朋友帮忙。"}, {"en": "In the end, the most persuasive thing you can bring to any conversation is genuine interest. It costs nothing, it cannot be faked for long, and it is the one investment that never feels like one.", "zh": "说到底，你能带进任何对话里最有说服力的东西，就是真诚的兴趣。它不花一分钱，装也装不了太久，而且它是唯一一种不会让人觉得是投资的投资。"}], "keywords": [{"w": "transactional", "pos": "adjective", "ipa": "/trænˈzækʃənəl/", "meaning": "treating a relationship as an exchange of benefits", "zh": "交易性的；功利的"}, {"w": "compliment", "pos": "noun", "ipa": "/ˈkɒmplɪmənt/", "meaning": "something nice you say to praise someone", "zh": "赞美"}, {"w": "investment", "pos": "noun", "ipa": "/ɪnˈvestmənt/", "meaning": "something you put in now, expecting a return later", "zh": "投资"}, {"w": "favour", "pos": "noun", "ipa": "/ˈfeɪvə/", "meaning": "a kind thing you ask someone to do for you", "zh": "帮忙；恩惠"}, {"w": "persuasive", "pos": "adjective", "ipa": "/pəˈsweɪsɪv/", "meaning": "good at making people agree or believe", "zh": "有说服力的"}, {"w": "genuine", "pos": "adjective", "ipa": "/ˈdʒenjuɪn/", "meaning": "real and sincere, not pretended", "zh": "真诚的；真正的"}], "expressions": [{"phrase": "no strings attached", "meaning": "with no hidden conditions or expectations", "example": "She offered to help with no strings attached."}, {"phrase": "keep your distance", "meaning": "stay away from someone, physically or emotionally", "example": "After that meeting, I kept my distance."}, {"phrase": "cash in on", "meaning": "use something to get money or an advantage", "example": "He tried to cash in on their friendship."}, {"phrase": "in the end", "meaning": "finally, after everything is considered", "example": "In the end, kindness is what people remember."}]}, {"id": "office-small-talk", "title": "The Small Art of Small Talk", "zhTitle": "闲聊这门小艺术", "tags": ["work", "British life"], "paragraphs": [{"en": "In a British office, the first two minutes of almost any conversation are about something that does not matter at all. The weather, the trains, the coffee machine that has been broken since Tuesday. To a newcomer, it can feel like a waste of time.", "zh": "在英国的办公室里，几乎任何对话的头两分钟，聊的都是完全无关紧要的事：天气、火车、从周二就坏掉的咖啡机。对新来的人来说，这可能像是在浪费时间。"}, {"en": "But small talk is not really about information. It is a way of checking that everyone is on friendly terms before anything serious is said. Think of it as warming up before exercise: skip it, and things are more likely to go wrong.", "zh": "但闲聊其实并不是为了交换信息，而是在说正事之前，确认大家关系融洽的一种方式。可以把它想成运动前的热身：跳过它，事情就更容易出问题。"}, {"en": "The good news is that it follows simple rules. Keep it light, keep it short, and give the other person something easy to reply to. \"Busy morning?\" works far better than \"How are you?\", because it invites a real answer instead of an automatic \"fine\".", "zh": "好消息是，它遵循简单的规则：轻松一点，简短一点，给对方一个容易接的话头。“早上很忙吗？”比“你好吗？”好用得多，因为它引出的是真实的回答，而不是条件反射般的“还好”。"}, {"en": "Listening matters more than talking. If a colleague mentions a weekend trip, a simple follow-up such as \"Oh, how was it?\" shows you were paying attention. Next time, they will probably remember to ask about yours.", "zh": "倾听比说话更重要。如果同事提到周末出游，一句简单的追问，比如“哦，玩得怎么样？”，就能表明你在认真听。下一次，他们多半也会记得问问你的情况。"}, {"en": "Above all, small talk does not need to be clever. Nobody expects a witty remark about the rain. A warm tone and a bit of curiosity are enough, and over time those tiny exchanges add up to something that looks a lot like friendship.", "zh": "最重要的是，闲聊不需要多聪明。没人指望你对下雨说出什么妙语。温和的语气加上一点好奇心就足够了。日积月累，这些小小的交流会汇聚成很像友谊的东西。"}], "keywords": [{"w": "newcomer", "pos": "noun", "ipa": "/ˈnjuːkʌmə/", "meaning": "someone who has recently arrived", "zh": "新来的人"}, {"w": "automatic", "pos": "adjective", "ipa": "/ˌɔːtəˈmætɪk/", "meaning": "done without thinking", "zh": "不假思索的；自动的"}, {"w": "colleague", "pos": "noun", "ipa": "/ˈkɒliːɡ/", "meaning": "someone you work with", "zh": "同事"}, {"w": "witty", "pos": "adjective", "ipa": "/ˈwɪti/", "meaning": "clever and funny", "zh": "机智风趣的"}, {"w": "curiosity", "pos": "noun", "ipa": "/ˌkjʊəriˈɒsəti/", "meaning": "wanting to know or learn about something", "zh": "好奇心"}, {"w": "exchange", "pos": "noun", "ipa": "/ɪksˈtʃeɪndʒ/", "meaning": "a short conversation between people", "zh": "交流；对话"}], "expressions": [{"phrase": "on friendly terms", "meaning": "having a friendly relationship", "example": "We're on friendly terms with our neighbours."}, {"phrase": "keep it light", "meaning": "avoid serious or heavy topics", "example": "It's a first meeting, so keep it light."}, {"phrase": "a follow-up", "meaning": "a question or action that continues something already started", "example": "I sent a quick follow-up after the call."}, {"phrase": "add up to", "meaning": "gradually become or result in", "example": "Small savings add up to a lot over a year."}]}, {"id": "sorry", "title": "Why the British Say Sorry So Often", "zhTitle": "英国人为什么总说“对不起”", "tags": ["British life", "culture"], "paragraphs": [{"en": "Step on someone's foot in London and there is a fair chance they will apologise to you. It sounds like a joke, but most British people will admit they say sorry dozens of times a day, often when nothing is their fault.", "zh": "在伦敦踩到别人的脚，对方很可能反过来向你道歉。这听起来像个笑话，但大多数英国人都会承认，他们一天要说几十次对不起，而且很多时候根本不是自己的错。"}, {"en": "That is because \"sorry\" does many jobs. It can mean \"excuse me\" when you need to get past. It can mean \"pardon?\" when you did not hear. It can even soften a complaint: \"Sorry, but I think this is the wrong order.\"", "zh": "那是因为“sorry”身兼数职。需要借过时，它的意思是“劳驾”；没听清时，它的意思是“请再说一遍”；它甚至可以让抱怨变得委婉：“不好意思，我觉得这单上错了。”"}, {"en": "The tone carries the meaning. A rising \"Sorry?\" is a question. A quick, light \"sorry\" is a polite reflex. A slow, heavy \"I'm so sorry\" is a real apology, usually with eye contact and a pause.", "zh": "语气决定了意思。上扬的“Sorry?”是一个问句；快速轻声的“sorry”是礼貌的条件反射；缓慢而郑重的“I'm so sorry”才是真正的道歉，通常伴随着眼神交流和停顿。"}, {"en": "For learners, the habit is worth copying, but carefully. Using sorry to soften a request will make you sound natural and considerate. Using it for every small thing at work, however, can make you sound less confident than you are.", "zh": "对学习者来说，这个习惯值得模仿，但要有分寸。用 sorry 让请求更委婉，会让你听起来自然又体贴；但如果工作中每件小事都说 sorry，你听起来可能会比实际上更不自信。"}, {"en": "A useful trick is to swap some apologies for thanks. Instead of \"Sorry I'm late,\" try \"Thanks for waiting.\" It is just as polite, and it puts the focus on the other person's kindness rather than on your mistake.", "zh": "一个实用的小技巧是把一部分道歉换成感谢。与其说“抱歉我迟到了”，不如说“谢谢你等我”。同样有礼貌，却把重点放在了对方的善意上，而不是你的错误上。"}], "keywords": [{"w": "apologise", "pos": "verb", "ipa": "/əˈpɒlədʒaɪz/", "meaning": "say sorry", "zh": "道歉"}, {"w": "soften", "pos": "verb", "ipa": "/ˈsɒfən/", "meaning": "make something less strong or harsh", "zh": "使柔和；缓和"}, {"w": "complaint", "pos": "noun", "ipa": "/kəmˈpleɪnt/", "meaning": "a statement that something is wrong", "zh": "抱怨；投诉"}, {"w": "reflex", "pos": "noun", "ipa": "/ˈriːfleks/", "meaning": "something you do without thinking", "zh": "条件反射"}, {"w": "considerate", "pos": "adjective", "ipa": "/kənˈsɪdərət/", "meaning": "thinking about other people's feelings", "zh": "体贴的"}, {"w": "confident", "pos": "adjective", "ipa": "/ˈkɒnfɪdənt/", "meaning": "sure of yourself", "zh": "自信的"}], "expressions": [{"phrase": "a fair chance", "meaning": "quite likely", "example": "There's a fair chance it'll rain later."}, {"phrase": "get past", "meaning": "move past someone who is in the way", "example": "Sorry, could I just get past?"}, {"phrase": "the wrong order", "meaning": "food or goods that are not what you asked for", "example": "I think they've brought us the wrong order."}, {"phrase": "put the focus on", "meaning": "make something the main point", "example": "Let's put the focus on solutions, not blame."}]}, {"id": "slow-mornings", "title": "In Praise of a Slow Morning", "zhTitle": "为慢节奏的早晨点赞", "tags": ["wellbeing", "routine"], "paragraphs": [{"en": "For many of us, the day begins with a phone in hand. Before our feet touch the floor, we have checked the news, three group chats and a work email that could easily have waited until nine.", "zh": "对我们很多人来说，一天是从手里拿着手机开始的。脚还没沾地，我们就已经看了新闻、三个群聊，还有一封完全可以等到九点再看的工作邮件。"}, {"en": "A slow morning is a small act of resistance against that rush. It does not require waking up at five or buying expensive equipment. It simply means giving the first half hour of the day to yourself rather than to everyone else.", "zh": "慢节奏的早晨，是对这种匆忙的一次小小反抗。它不需要五点起床，也不需要购置昂贵的装备，只是意味着把一天的前半个小时留给自己，而不是留给其他所有人。"}, {"en": "That half hour can be wonderfully ordinary. Open the curtains and let the light in. Make a proper cup of tea and actually drink it while it is hot. Stretch for a few minutes, or read a page of a book that has nothing to do with work.", "zh": "这半小时可以平凡得美妙：拉开窗帘，让阳光照进来；好好泡一杯茶，趁热真正地喝完；伸展几分钟，或者读一页和工作毫无关系的书。"}, {"en": "The benefit is not only that you feel calmer. When you start the day on your own terms, you tend to make better decisions later, because you are responding to problems rather than reacting to them.", "zh": "好处不只是让你感觉更平静。当你按照自己的节奏开始一天，之后往往会做出更好的决定，因为你是在从容应对问题，而不是被动地仓促反应。"}, {"en": "If thirty minutes sounds impossible, start with five. Leave your phone in another room until you have had breakfast. It is a tiny change, but it sends a clear message: the morning belongs to you.", "zh": "如果三十分钟听起来不可能，那就从五分钟开始。吃完早餐之前，把手机放在另一个房间。这是一个很小的改变，却传达了一个清晰的信息：早晨属于你自己。"}], "keywords": [{"w": "resistance", "pos": "noun", "ipa": "/rɪˈzɪstəns/", "meaning": "refusing to accept or go along with something", "zh": "抵抗；反抗"}, {"w": "equipment", "pos": "noun", "ipa": "/ɪˈkwɪpmənt/", "meaning": "the tools or things you need for an activity", "zh": "装备；设备"}, {"w": "ordinary", "pos": "adjective", "ipa": "/ˈɔːdənri/", "meaning": "normal, not special", "zh": "普通的；平常的"}, {"w": "stretch", "pos": "verb", "ipa": "/stretʃ/", "meaning": "make your body long to loosen your muscles", "zh": "伸展"}, {"w": "decision", "pos": "noun", "ipa": "/dɪˈsɪʒən/", "meaning": "a choice you make", "zh": "决定"}, {"w": "respond", "pos": "verb", "ipa": "/rɪˈspɒnd/", "meaning": "reply or act thoughtfully", "zh": "回应"}], "expressions": [{"phrase": "on your own terms", "meaning": "in the way you choose, not the way others decide", "example": "She wanted to leave the job on her own terms."}, {"phrase": "a proper cup of tea", "meaning": "tea made carefully and well (very British)", "example": "Nothing beats a proper cup of tea after a long day."}, {"phrase": "have nothing to do with", "meaning": "not be connected to", "example": "The delay had nothing to do with us."}, {"phrase": "send a clear message", "meaning": "make your intention obvious", "example": "Turning off notifications sends a clear message."}]}, {"id": "beginner-again", "title": "The Courage to Be a Beginner Again", "zhTitle": "重新做个初学者的勇气", "tags": ["learning", "confidence"], "paragraphs": [{"en": "As adults, we spend most of our time doing things we are already good at. We know our jobs, our routes, our routines. So when we try something new, like a language or an instrument, the feeling of being clumsy can come as a shock.", "zh": "作为成年人，我们大部分时间都在做自己已经擅长的事。我们熟悉自己的工作、路线和日常。所以当我们尝试新事物，比如一门语言或一种乐器时，那种笨拙的感觉可能会让人大吃一惊。"}, {"en": "Children rarely mind sounding silly. They repeat words, get them wrong, laugh and try again. Adults, on the other hand, tend to stay quiet until they are sure they will be right, which is exactly why progress slows down.", "zh": "孩子们很少介意自己听起来傻乎乎的。他们重复单词，说错了，笑一笑，再试一次。而成年人往往要等到确定自己不会出错才开口，这恰恰是进步变慢的原因。"}, {"en": "Reading aloud is a gentle way around this fear. Nobody is listening except you, so you are free to stumble. Each time you read the same paragraph, the difficult words become a little smoother, and your mouth starts to remember the shapes.", "zh": "朗读是绕过这种恐惧的一种温和方式。除了你自己没人在听，所以你尽可以磕磕绊绊。每读一遍同一段话，那些难读的词就会顺口一点，你的嘴巴也开始记住那些口型。"}, {"en": "It helps to measure progress over weeks, not days. Record yourself reading today, put the recording away, and listen again in a month. The difference is often surprising, and it is the best proof that the effort is working.", "zh": "用周而不是用天来衡量进步会更有帮助。今天录下自己的朗读，把录音放到一边，一个月后再听一次。差别往往令人惊喜，这也是努力正在见效的最好证明。"}, {"en": "Being a beginner is uncomfortable, but it is also a privilege. It means you are still growing. Every expert you admire once read slowly, mispronounced words and wondered if they would ever improve. They did, and so will you.", "zh": "做初学者并不舒服，但也是一种荣幸。它意味着你仍在成长。你所敬佩的每一位专家，都曾经读得很慢，念错过单词，也怀疑过自己能否进步。他们做到了，你也一定会。"}], "keywords": [{"w": "clumsy", "pos": "adjective", "ipa": "/ˈklʌmzi/", "meaning": "awkward and not skilful", "zh": "笨拙的"}, {"w": "progress", "pos": "noun", "ipa": "/ˈprəʊɡres/", "meaning": "improvement over time", "zh": "进步"}, {"w": "stumble", "pos": "verb", "ipa": "/ˈstʌmbəl/", "meaning": "make mistakes or hesitate when speaking", "zh": "结结巴巴；磕绊"}, {"w": "measure", "pos": "verb", "ipa": "/ˈmeʒə/", "meaning": "find out the size or amount of something", "zh": "衡量"}, {"w": "privilege", "pos": "noun", "ipa": "/ˈprɪvəlɪdʒ/", "meaning": "a special advantage or honour", "zh": "荣幸；特权"}, {"w": "mispronounce", "pos": "verb", "ipa": "/ˌmɪsprəˈnaʊns/", "meaning": "say a word wrongly", "zh": "发音错误"}], "expressions": [{"phrase": "come as a shock", "meaning": "be very surprising, often unpleasantly", "example": "The news came as a shock to everyone."}, {"phrase": "on the other hand", "meaning": "used to introduce a contrasting point", "example": "It's cheap. On the other hand, it's very slow."}, {"phrase": "a way around", "meaning": "a method of avoiding a problem", "example": "There's always a way around the rules."}, {"phrase": "so will you", "meaning": "you will do the same", "example": "I got through it, and so will you."}]}];
+const LOUD_KEY="ei.loud.v1";
+const LD=(()=>{ try{ return Object.assign({mine:[], prog:{}}, JSON.parse(localStorage.getItem(LOUD_KEY)||"{}")); }catch{ return {mine:[], prog:{}}; } })();
+function loudSave(){ try{ localStorage.setItem(LOUD_KEY, JSON.stringify(LD)); }catch{ toast("Couldn't save on this device. Storage may be full."); } }
+function loudAll(){ return [...LD.mine, ...LOUD_BUILTIN]; }
+function loudGet(id){ return loudAll().find(a=>a.id===id); }
+function loudWords(a){ return arr(a.paragraphs).reduce((n,p)=>n+String(p.en||"").split(/\s+/).filter(Boolean).length,0); }
+function loudMins(a){ return Math.max(1, Math.round(loudWords(a)/130)); }
+const LOUD_ICON_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></svg>';
+S.loud = S.loud || {zh:false, busy:"", err:""};
+
+function loudMark(a){ const p=LD.prog[a.id]||(LD.prog[a.id]={reads:0}); p.reads=(p.reads||0)+1; p.last=Date.now(); loudSave(); }
+function loudHighlight(text, a){
+  let h=esc(text);
+  const ws=arr(a.keywords).map(k=>String(k.w||"").trim()).filter(w=>/^[a-z][a-z' -]*$/i.test(w)).sort((x,y)=>y.length-x.length);
+  if(!ws.length) return h;
+  const re=new RegExp("\\b("+ws.map(w=>reEsc(esc(w))).join("|")+")\\w*","gi");
+  return h.replace(re, m=>`<strong>${m}</strong>`);
+}
+
+function renderLoud(v, sub){
+  REC.mine = sub===S.loudSub ? REC.mine : {};
+  S.loudSub = sub;
+  if(sub==="new") return renderLoudNew(v);
+  if(sub && sub!=="list"){ const a=loudGet(sub); if(a) return renderLoudRead(v, a); }
+  return renderLoudList(v);
+}
+
+function renderLoudList(v){
+  const list=loudAll();
+  setHead(`Loud<small>Read aloud</small>`);
+  const fmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  v.innerHTML=`<div class="stack">
+    <p class="small muted">Short articles to read out loud. Listen to each paragraph, record yourself, compare, then finish with a full read-through.</p>
+    <div class="row"><a class="btn" href="#loud-new">Add an article</a></div>
+    <div class="list">${list.map(a=>{ const p=LD.prog[a.id]; return `<a class="item" href="#loud-${esc(a.id)}">
+      <div class="body">
+        <div class="hw" style="font-size:18px">${esc(a.title)}</div>
+        ${a.zhTitle?`<div class="gist">${esc(a.zhTitle)}</div>`:""}
+        <div class="small muted" style="margin-top:4px">${loudWords(a)} words · about ${loudMins(a)} min${arr(a.tags).length?` · ${arr(a.tags).slice(0,2).map(esc).join(", ")}`:""}${a.mine?" · added by you":""}</div>
+      </div>${p&&p.reads?`<span class="chip ok">Read ${p.reads}×</span>`:'<span class="chip new">New</span>'}</a>`; }).join("")}</div>
+  </div>`;
+}
+
+function renderLoudRead(v, a){
+  const prog=LD.prog[a.id]||{}, zh=S.loud.zh;
+  setHead(`Loud<small>${loudMins(a)} min read</small>`, "loud");
+  const recording=!!(REC.mr&&REC.key==="loud-full");
+  v.innerHTML=`<div class="stack">
+    <div class="entry-head">
+      <h2 class="hw" style="font-size:28px">${esc(a.title)}</h2>
+      ${a.zhTitle?`<p class="muted" ${zh?"":"hidden"} data-zhshow>${esc(a.zhTitle)}</p>`:""}
+      <p class="small muted">${loudWords(a)} words · about ${loudMins(a)} min${prog.reads?` · read aloud ${prog.reads}×`:""}</p>
+    </div>
+    <div class="row">
+      <button class="btn ghost" type="button" id="ldZh">${zh?"Hide Chinese":"Show Chinese"}</button>
+      ${canSpeak?`<button class="btn ghost" type="button" data-say="${esc(arr(a.paragraphs).map(p=>p.en).join(" "))}">Listen to it all</button>`:""}
+    </div>
+    <p class="small muted">For each paragraph: tap ${canSpeak?"the speaker to hear it, ":""}${canRecord?"the microphone to record yourself (tap again to stop and hear it), and ▶ to replay yours":"and read it aloud"}. <strong>Bold</strong> words are the key words below.</p>
+    ${arr(a.paragraphs).map((p,i)=>`<div class="fcard stack ld-p" style="gap:8px">
+      <p class="serif ld-en">${loudHighlight(p.en, a)}</p>
+      ${p.zh?`<p class="ld-zh" id="lz-${i}" ${zh?"":"hidden"}>${esc(p.zh)}</p>`:""}
+      <div class="row" style="justify-content:space-between">
+        <div class="acl-b">
+          ${canSpeak?`<button class="speak" type="button" data-say="${esc(p.en)}" aria-label="Play paragraph ${i+1}">${ICON_SPEAK}</button>`:""}
+          ${canRecord?`<button class="speak acl-rec" type="button" data-rec="lp${i}" aria-label="Record paragraph ${i+1}">${ACC_ICON_MIC}</button><button class="speak" type="button" data-mine="lp${i}" aria-label="Play my recording" ${REC.mine["lp"+i]?"":"hidden"}>${ACC_ICON_PLAY}</button>`:""}
+        </div>
+        ${p.zh?`<button class="btn quiet" type="button" data-zh="${i}">中文</button>`:""}
+      </div></div>`).join("")}
+    ${arr(a.keywords).length?`<div class="block stack" style="gap:8px"><h2 class="sec" style="margin:0">Key words</h2>
+      <div class="list">${arr(a.keywords).map(k=>{ const have=S.entries.has(slug(k.w)); return `<div class="acc-item">
+        <div class="acc-body"><div><span class="serif" style="font-size:18px;font-weight:700">${esc(k.w)}</span>${k.pos?`<span class="serif muted" style="font-style:italic;margin-left:6px">${esc(k.pos)}</span>`:""}${k.ipa?` <span class="serif muted">${ipaHTML(k.ipa)}</span>`:""}</div>
+          <div class="small">${esc(k.meaning||"")}${k.zh?`<span class="muted" ${zh?"":"hidden"} data-zhshow> · ${esc(k.zh)}</span>`:""}</div></div>
+        <div class="acl-b">${speakBtn(k.w)}${have?`<a class="btn quiet" href="#w-${esc(slug(k.w))}">Open</a>`:`<button class="btn quiet" type="button" data-ldsave="${esc(k.w)}">Save</button>`}</div></div>`; }).join("")}</div></div>`:""}
+    ${arr(a.expressions).length?`<div class="block stack" style="gap:8px"><h2 class="sec" style="margin:0">Natural expressions</h2>
+      ${arr(a.expressions).map((x,i)=>`<div class="fcard stack" style="gap:4px"><p><strong>${esc(x.phrase)}</strong>: ${esc(x.meaning||"")}</p>${x.example?accLine(x.example, undefined, "lx"+i):""}</div>`).join("")}</div>`:""}
+    <div class="block stack" style="gap:10px"><h2 class="sec" style="margin:0">Full read-through</h2>
+      <p class="small muted">Read the whole article aloud in one go. Recordings stay on this phone, so you can hear how you improve.</p>
+      ${canRecord?`<button class="acc-big ${recording?"on":""}" type="button" id="ldFull" aria-label="${recording?"Stop recording":"Record a full read-through"}">${recording?ACC_ICON_STOP:ACC_ICON_MIC}</button>
+        <p class="acc-clock" id="ldClock">${recording?mmss((Date.now()-REC.started)/1000):"Tap to start reading"}</p>`
+        :`<button class="btn" type="button" id="ldDone">I've read it aloud</button>`}
+      <div id="ldRecs"></div>
+    </div>
+    ${a.mine?`<button class="btn danger" type="button" id="ldDel">Delete this article</button>`:""}
+  </div>`;
+  bindLines(v);
+  $("#ldZh").onclick=()=>{ S.loud.zh=!S.loud.zh; renderLoudRead(v, a); };
+  v.querySelectorAll("[data-zh]").forEach(b=>b.onclick=()=>{ const el=$("#lz-"+b.dataset.zh); if(el) el.hidden=!el.hidden; });
+  v.querySelectorAll("[data-ldsave]").forEach(b=>b.onclick=()=>{ const w=b.dataset.ldsave; const ctx=(arr(a.paragraphs).map(p=>p.en).find(t=>t.toLowerCase().includes(w.toLowerCase()))||""); go("words"); capture(w, ctx, {skipSpell:true}); });
+  const dn=$("#ldDone"); if(dn) dn.onclick=()=>{ loudMark(a); toast("Nice. Marked as read aloud."); renderLoudRead(v, a); };
+  const del=$("#ldDel"); if(del) del.onclick=()=>{ if(del.dataset.sure!=="1"){ del.dataset.sure="1"; del.textContent="Tap again to delete"; return; } LD.mine=LD.mine.filter(x=>x.id!==a.id); delete LD.prog[a.id]; loudSave(); go("loud"); };
+  const fb=$("#ldFull"); if(fb) fb.onclick=async()=>{
+    if(REC.mr&&REC.key==="loud-full"){ const r=await recStop(); if(r&&r.blob.size){ await recPut({id:"l"+Date.now(), at:Date.now(), secs:r.secs, blob:r.blob, mime:r.blob.type, kind:"loud", article:a.id}); loudMark(a); toast("Saved. Well done."); playBlob(r.blob); } renderLoudRead(v, a); return; }
+    try{ await recStart("loud-full", s=>{ const c=$("#ldClock"); if(c) c.textContent=mmss(s); }); renderLoudRead(v, a); }catch(e){ toast(recErr(e)); }
+  };
+  loudRecs(a);
+}
+async function loudRecs(a){
+  const box=$("#ldRecs"); if(!box) return;
+  const recs=(await recAll().catch(()=>[])).filter(r=>r.kind==="loud"&&r.article===a.id);
+  if(!recs.length){ box.innerHTML=""; return; }
+  const fmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  const first=recs[recs.length-1], last=recs[0];
+  box.innerHTML=`${first!==last?`<div class="row" style="margin-bottom:8px"><button class="btn ghost" type="button" data-lplay="${esc(first.id)}">▶ First (${fmt(first.at)})</button><button class="btn ghost" type="button" data-lplay="${esc(last.id)}">▶ Latest (${fmt(last.at)})</button></div>`:""}
+    <div class="list">${recs.map(r=>`<div class="acc-item"><button class="speak" type="button" data-lplay="${esc(r.id)}" aria-label="Play">${ACC_ICON_PLAY}</button>
+      <div class="acc-body"><div class="acc-what">${esc(new Date(r.at).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}</div><div class="small muted">${mmss(r.secs)}</div></div>
+      <button class="btn quiet" type="button" data-ldel="${esc(r.id)}">Delete</button></div>`).join("")}</div>`;
+  const map=Object.fromEntries(recs.map(r=>[r.id,r]));
+  box.querySelectorAll("[data-lplay]").forEach(b=>b.onclick=()=>{ const r=map[b.dataset.lplay]; if(r) playBlob(r.blob); });
+  box.querySelectorAll("[data-ldel]").forEach(b=>b.onclick=async()=>{ if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Tap to delete"; return; } await recDel(b.dataset.ldel); loudRecs(a); });
+}
+
+/* Add: paste your own, or have the AI write one */
+function loudSplit(text){
+  const t=String(text||"").replace(/\r/g,"").trim();
+  let parts=t.split(/\n\s*\n+/).map(x=>x.replace(/\s*\n\s*/g," ").trim()).filter(Boolean);
+  if(parts.length===1) parts=t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(parts.length===1 && parts[0].split(/\s+/).length>120){ // one long block: break into ~4-sentence paragraphs
+    const sents=parts[0].match(/[^.!?]+[.!?]+["”’)]*\s*/g)||[parts[0]]; parts=[];
+    for(let i=0;i<sents.length;i+=4) parts.push(sents.slice(i,i+4).join("").trim());
+  }
+  return parts;
+}
+function loudNormKW(list){ return arr(list).map(k=>({w:String(k.w||k.word||"").trim(), pos:String(k.pos||""), ipa:slashIPA(k.ipa), meaning:String(k.meaning||""), zh:String(k.zh||k.chinese||"")})).filter(k=>k.w).slice(0,8); }
+function loudNormEx(list){ return arr(list).map(x=>({phrase:String(x.phrase||"").trim(), meaning:String(x.meaning||""), example:String(x.example||"")})).filter(x=>x.phrase).slice(0,5); }
+function loudId(title){ return "my-"+(slug(title)||"article").slice(0,40)+"-"+Date.now().toString(36); }
+function enrichPrompt(title, paras){
+  return `You help an adult English learner living in the UK (first language Chinese) practise reading English aloud.
+
+Article title: "${title}"
+Paragraphs:
+${paras.map((p,i)=>`${i+1}. ${p}`).join("\n")}
+
+Return:
+- "zhTitle": a natural Chinese title.
+- "zh": a natural, accurate simplified-Chinese translation of each paragraph, in order, exactly ${paras.length} items.
+- "keywords": 5 to 8 useful, slightly advanced words that appear in the text: "w" (as in the text, base form), "pos", "ipa" (British IPA in slashes with ˈ for primary stress), "meaning" (short plain English), "zh" (short Chinese gloss).
+- "expressions": 3 or 4 natural phrases or idioms from the text: "phrase", "meaning" (plain English), "example" (a new natural sentence).
+
+Reply with only JSON: {"zhTitle":"","zh":[""],"keywords":[{"w":"","pos":"","ipa":"","meaning":"","zh":""}],"expressions":[{"phrase":"","meaning":"","example":""}]}`;
+}
+function writePrompt(topic){
+  return `Write an original short article for an adult English learner living in the UK (first language Chinese) to read aloud.
+
+Topic: "${topic}"
+
+Style: a warm, thoughtful column like one in a British weekly magazine. Natural British English and spelling, varied sentence length, a few useful idioms, no headings or lists. About 300 words in 5 paragraphs. It must be your own writing.
+
+Also give:
+- "zhTitle" and a natural, accurate simplified-Chinese translation "zh" of each paragraph.
+- "tags": 1 or 2 short lowercase topic tags.
+- "keywords": 6 useful words from the article: "w", "pos", "ipa" (British IPA in slashes with ˈ for primary stress), "meaning" (short plain English), "zh".
+- "expressions": 4 natural phrases from the article: "phrase", "meaning", "example" (a new sentence).
+
+Reply with only JSON: {"title":"","zhTitle":"","tags":[""],"paragraphs":[{"en":"","zh":""}],"keywords":[{"w":"","pos":"","ipa":"","meaning":"","zh":""}],"expressions":[{"phrase":"","meaning":"","example":""}]}`;
+}
+function renderLoudNew(v){
+  const L=S.loud, ai=!!S.sample;
+  setHead("Add an article", "loud");
+  v.innerHTML=`<div class="stack">
+    ${L.err?`<div class="banner warn">${esc(L.err)}</div>`:""}
+    <form class="fcard stack" id="ldWrite" style="gap:10px" autocomplete="off">
+      <p class="label">Write me a new one</p>
+      <label class="f">Topic<input type="text" id="ldTopic" placeholder="For example: why the British love queuing" value="${esc(L.topic||"")}"></label>
+      <button class="btn" type="submit" ${L.busy?"disabled":""}>${L.busy==="write"?'<span class="dots"><i></i><i></i><i></i></span> Writing':"Write an article"}</button>
+      ${ai?"":`<p class="small muted">This needs AI: sign in or add a free AI key in More.</p>`}
+    </form>
+    <form class="fcard stack" id="ldPaste" style="gap:10px" autocomplete="off">
+      <p class="label">Paste an article</p>
+      <label class="f">Title<input type="text" id="ldTitle" value="${esc(L.title||"")}"></label>
+      <label class="f">English text<span class="hint">Leave a blank line between paragraphs.</span><textarea id="ldText" rows="8">${esc(L.text||"")}</textarea></label>
+      ${ai?`<label class="row small" style="gap:8px"><input type="checkbox" id="ldEnrich" checked> Add Chinese, key words and expressions with AI</label>`:""}
+      <button class="btn" type="submit" ${L.busy?"disabled":""}>${L.busy==="paste"?'<span class="dots"><i></i><i></i><i></i></span> Preparing':"Save article"}</button>
+    </form>
+    <p class="note">Articles you add are kept on this device.</p>
+  </div>`;
+  const keep=()=>{ L.topic=$("#ldTopic").value; L.title=$("#ldTitle").value; L.text=$("#ldText").value; };
+  v.querySelectorAll("input,textarea").forEach(x=>x.addEventListener("input", keep));
+  $("#ldWrite").onsubmit=async ev=>{ ev.preventDefault(); keep(); const topic=(L.topic||"").trim(); if(!topic){ $("#ldTopic").focus(); return; }
+    if(!S.sample){ L.err="This needs AI. Sign in or add a free AI key in More."; renderLoudNew(v); return; }
+    L.busy="write"; L.err=""; renderLoudNew(v);
+    try{
+      const d=await askJSON(writePrompt(topic),{modelTier:"quick", cache:false});
+      const paras=arr(d.paragraphs).map(p=>({en:String(p.en||"").trim(), zh:String(p.zh||"").trim()})).filter(p=>p.en);
+      if(paras.length<2) throw {code:"invalid_json"};
+      const a={id:loudId(d.title||topic), title:String(d.title||topic).trim(), zhTitle:String(d.zhTitle||""), tags:arr(d.tags).map(String).slice(0,2), paragraphs:paras, keywords:loudNormKW(d.keywords), expressions:loudNormEx(d.expressions), mine:true, ai:true, created:Date.now()};
+      LD.mine.unshift(a); loudSave(); L.topic=""; L.busy=""; go("loud-"+a.id);
+    }catch(e){ L.busy=""; L.err=sampleErr(e)||"Couldn't write it this time. Try again."; if(route().v==="loud") renderLoudNew(v); }
+  };
+  $("#ldPaste").onsubmit=async ev=>{ ev.preventDefault(); keep();
+    const paras=loudSplit(L.text); const title=(L.title||"").trim()||(paras[0]||"").split(/\s+/).slice(0,6).join(" ");
+    if(!paras.length){ $("#ldText").focus(); return; }
+    const a={id:loudId(title), title, zhTitle:"", tags:[], paragraphs:paras.map(en=>({en, zh:""})), keywords:[], expressions:[], mine:true, created:Date.now()};
+    const enrich=$("#ldEnrich")&&$("#ldEnrich").checked&&S.sample;
+    if(enrich){
+      L.busy="paste"; L.err=""; renderLoudNew(v);
+      try{
+        const d=await askJSON(enrichPrompt(title, paras),{modelTier:"quick", cache:false});
+        a.zhTitle=String(d.zhTitle||""); arr(d.zh).forEach((z,i)=>{ if(a.paragraphs[i]) a.paragraphs[i].zh=String(z||""); });
+        a.keywords=loudNormKW(d.keywords); a.expressions=loudNormEx(d.expressions);
+      }catch(e){ toast("Saved without Chinese and key words: the AI didn't answer."); }
+      L.busy="";
+    }
+    LD.mine.unshift(a); loudSave(); L.title=""; L.text=""; go("loud-"+a.id);
+  };
+}
+
 /* ---------- routing ---------- */
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -1271,6 +1485,7 @@ function route(){
   if(h.startsWith("look-")) return {v:"look", word:h.slice(5).replace(/-+/g," ").trim()};
   if(h==="lookup") return {v:"lookup"};
   if(h==="speak"||h.startsWith("speak-")) return {v:"speak", sub:h.slice(6)||"today"};
+  if(h==="loud"||h.startsWith("loud-")) return {v:"loud", sub:h.slice(5)||"list"};
   if(["practise","add","backup","words","find"].includes(h)) return {v:h};
   return {v:"words"};
 }
@@ -1281,7 +1496,7 @@ function softRender(force){
   const typing = a && (a.tagName==="TEXTAREA" || (a.tagName==="INPUT" && a.type!=="button"));
   if(!S.rendered || S.waiting){ render(); return; }
   if(r.v==="edit"||r.v==="add"||r.v==="practise"&&S.sess) return;
-  if(r.v==="speak") return;
+  if(r.v==="speak"||r.v==="loud") return;
   if(typing && !force) return;
   if(typing && a.id) { const id=a.id, val=a.value, pos=a.selectionStart; render(); const n=document.getElementById(id); if(n){ n.value=val; n.focus(); try{n.setSelectionRange(pos,pos);}catch{} } return; }
   render();
@@ -1309,6 +1524,7 @@ function render(){
   if(r.v==="backup") return renderBackup(v);
   if(r.v==="find") return renderFind(v);
   if(r.v==="speak") return renderSpeak(v, r.sub);
+  if(r.v==="loud") return renderLoud(v, r.sub);
   return renderWords(v);
 }
 function notes(){
