@@ -1303,7 +1303,7 @@ function renderLoudList(v){
   const fmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
   v.innerHTML=`<div class="stack">
     <p class="small muted">Short articles to read out loud. Listen to each paragraph, record yourself, compare, then finish with a full read-through.</p>
-    <div class="row"><a class="btn" href="#loud-new">Add an article</a></div>
+    <div class="row"><a class="btn" href="#loud-new">Add an article</a><a class="btn ghost" href="https://www.instagram.com/xiaobear_english/" target="_blank" rel="noopener">More articles: xiaobear_english ↗</a></div>
     <div class="list">${list.map(a=>{ const p=LD.prog[a.id]; return `<a class="item" href="#loud-${esc(a.id)}">
       <div class="body">
         <div class="hw" style="font-size:18px">${esc(a.title)}</div>
